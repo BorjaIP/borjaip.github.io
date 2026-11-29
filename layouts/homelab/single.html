@@ -2,6 +2,7 @@
   {{ .Title }} · {{ .Site.Title }}
 {{ end }}
 {{ define "content" }}
+<h1 class="sr-only">{{ .Title }}</h1>
 {{- $units := hugo.Data.homelab -}}
 {{- $sel := 5 -}}
 {{- $cur := index $units $sel -}}

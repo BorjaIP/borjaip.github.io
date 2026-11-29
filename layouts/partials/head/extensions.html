@@ -1,7 +1,56 @@
-{{/* Project override of the theme hook: extras for <head>. */}}
+{{- /*
+  layouts/partials/head/extensions.html
+
+  Complete replacement file. Rendered by hugo-coder v1.2 from
+  layouts/_partials/head.html, immediately AFTER:
+    - the theme's <title> (baseof.html) and canonical link
+    - meta-tags.html: author, description, keywords, twitter_cards, opengraph
+
+  So this file only ADDS what the theme does not emit. Do not repeat
+  <title>, canonical, og:title, og:description, og:url, og:type or
+  twitter:card here: they already exist and duplicates confuse parsers.
+
+  >>> The three font links below are the site's current block. If your
+  >>> current file differs, keep your lines verbatim and paste the
+  >>> "SEO / entity graph" section after them.
+*/ -}}
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@300;400;500;600;700&display=swap">
-{{ if eq .Type "homelab" }}
+
+{{- if eq .Type "homelab" }}
+{{- /* Homelab-only families. If your current file already has this line, keep
+      it byte-for-byte: the URL above is a reconstruction, the look depends on
+      the weights it requests. */}}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Shippori+Mincho+B1:wght@800&display=swap">
-{{ end }}
+{{- end }}
+
+{{- /* ===================== SEO / entity graph ===================== */}}
+
+{{- /* 1. Social card dimensions + alt. og:image and twitter:image themselves
+      are already emitted by Hugo's internal templates; only the dimensions and
+      alt are missing because images/og-image.png lives in static/ and is not a
+      Hugo resource, so Hugo cannot read its pixel size. Hard-coding 1200x630 is
+      correct as long as that file is 1200x630 — see deliverables 05 and 06. */}}
+{{- $role := "" }}
+{{- with .Site.Params.info }}{{ if reflect.IsSlice . }}{{ $role = index . 0 }}{{ else }}{{ $role = . }}{{ end }}{{ end }}
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ .Site.Params.author }} — {{ $role }}">
+<meta name="twitter:image:alt" content="{{ .Site.Params.author }} — {{ $role }}">
+
+{{- /* 2. Twitter/X attribution. Handle lives in hugo.toml as params.twitter
+      so it is edited in one place. Leave params.twitter unset to omit. */}}
+{{- with .Site.Params.twitter }}
+<meta name="twitter:site" content="@{{ . }}">
+<meta name="twitter:creator" content="@{{ . }}">
+{{- end }}
+
+{{- /* 3. Let Google use large image previews in Search/Discover. Does not
+      affect indexing; it only lifts the thumbnail size cap. */}}
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+
+{{- /* 4. One JSON-LD @graph per page: WebSite + Person + page node. */}}
+{{ partial "schema.html" . }}

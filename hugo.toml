@@ -20,8 +20,9 @@ unsafe = true
 [params]
 author = "Borja Irigoyen"
 # license = '<a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA-4.0</a>'
-description = "BorjaIP's personal website"
-keywords = "ai,dotfile,software,platform,pkm,second-brain,developer,personal,python,docker,k8s,devops,cloud,aws,azure,gcp,mlops,mlops-engineer,machine-learning,ai-engineer,ai-platform-engineer"
+headTitle = "Borja Irigoyen — AI Platform Engineer"
+description = "Borja Irigoyen (BorjaIP) — AI Platform Engineer. MLOps, Kubernetes, AWS and RAG, plus a homelab and a second brain."
+keywords = ["Borja Irigoyen", "BorjaIP", "AI platform engineer", "MLOps", "Kubernetes", "AWS", "data engineering", "RAG", "LLM", "homelab", "personal knowledge management", "second brain"]
 images = ["images/og-image.png"]
 info = ["AI Platform Engineer"]
 # avatarURL = "images/avatar.jpg"
@@ -37,6 +38,7 @@ rtl = false
 # "auto" (use preference set by browser)
 # "dark" (dark background, light foreground)
 # "light" (light background, dark foreground) (default)
+twitter = "Borja_irpe"
 colorScheme = "dark"
 # Hide the toggle button, along with the associated vertical divider
 hideColorSchemeToggle = true
@@ -63,6 +65,8 @@ name = "Github"
 icon = "fa-brands fa-github fa-2x"
 weight = 1
 url = "https://github.com/BorjaIP/"
+rel = "me noopener noreferrer"
+target = "_blank"
 
 # [[params.social]]
 # name = "Gitlab"
@@ -81,6 +85,8 @@ name = "LinkedIn"
 icon = "fa-brands fa-linkedin fa-2x"
 weight = 4
 url = "https://www.linkedin.com/in/birigoyen/"
+rel = "me noopener noreferrer"
+target = "_blank"
 
 # [[params.social]]
 # name = "Medium"
