@@ -1,0 +1,238 @@
+{{- /*
+  Entity graph (JSON-LD) for borjaip.github.io — hugo-coder v1.2, Hugo 0.167.
+
+  Emits exactly ONE <script type="application/ld+json"> block with a single
+  @graph: WebSite, Person and one page-appropriate node.
+
+  Nodes are cross-referenced by @id so parsers (Google, Bing, LLM crawlers)
+  resolve one entity instead of three unrelated documents.
+
+  Override knobs (all optional, set in hugo.toml under [params]):
+    personKnowsAbout  = ["...", "..."]   # replaces the default list
+    social            = [...]            # sameAs is derived from these URLs
+    images            = ["images/og-image.png"]
+
+  Install as: layouts/partials/schema.html
+  Called from: layouts/partials/head/extensions.html
+*/ -}}
+
+{{- $site := .Site -}}
+{{- $home := $site.Home.Permalink -}}
+{{- $lang := $site.Language.Lang | default "en" -}}
+
+{{- /* ---- @id bases: strip the trailing slash so ids never double up ---- */ -}}
+{{- $base := strings.TrimSuffix "/" $home -}}
+{{- $websiteID := printf "%s/#website" $base -}}
+{{- $personID := printf "%s/#person" $base -}}
+{{- $pageID := printf "%s#webpage" .Permalink -}}
+
+{{- /* .Title is HTML-escaped by Hugo ("&" -> "&amp;"); plain text is required
+       inside JSON-LD, otherwise consumers index the entity-escaped string. */ -}}
+{{- $title := .Title | htmlUnescape -}}
+
+{{- /* ---- description: frontmatter > summary (tags stripped) > site ---- */ -}}
+{{- $desc := "" -}}
+{{- with .Description }}{{ $desc = . }}{{ end -}}
+{{- if not $desc }}{{ with .Summary }}{{ $desc = . | plainify }}{{ end }}{{ end -}}
+{{- if not $desc }}{{ $desc = $site.Params.description }}{{ end -}}
+{{- $desc = $desc | plainify | htmlUnescape | chomp -}}
+{{- /* truncate() re-escapes HTML entities, so unescape again afterwards. */ -}}
+{{- $desc = $desc | truncate 200 | htmlUnescape -}}
+
+{{- /* ---- shared image (site-wide social card) ---- */ -}}
+{{- $image := "" -}}
+{{- with $site.Params.images }}{{ $image = index . 0 | absURL }}{{ end -}}
+{{- if not $image }}{{ $image = "images/og-image.png" | absURL }}{{ end -}}
+
+{{- $jobTitle := "" -}}
+{{- with $site.Params.info -}}
+  {{- if reflect.IsSlice . }}{{ $jobTitle = index . 0 }}{{ else }}{{ $jobTitle = . }}{{ end -}}
+{{- end -}}
+{{- $jobTitle = $jobTitle | plainify -}}
+
+{{- /* ---- sameAs: every social URL (profile links), never mailto: ---- */ -}}
+{{- $sameAs := slice -}}
+{{- range $site.Params.social -}}
+  {{- with .url -}}
+    {{- if and (not (hasPrefix . "mailto:")) (not (hasPrefix . "#")) -}}
+      {{- $sameAs = $sameAs | append . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $knowsAbout := $site.Params.personKnowsAbout | default (slice
+      "AI platform engineering"
+      "MLOps"
+      "Kubernetes"
+      "AWS"
+      "Data engineering"
+      "Retrieval-augmented generation (RAG)"
+      "Personal knowledge management"
+    ) -}}
+
+{{- /* ---- node 1: WebSite ---- */ -}}
+{{- $website := dict
+      "@type" "WebSite"
+      "@id" $websiteID
+      "url" $home
+      "name" $site.Title
+      "description" $site.Params.description
+      "inLanguage" $lang
+      "publisher" (dict "@id" $personID)
+-}}
+
+{{- /* ---- node 2: Person ---- */ -}}
+{{- $person := dict
+      "@type" "Person"
+      "@id" $personID
+      "name" ($site.Params.author | default $site.Title)
+      "alternateName" "BorjaIP"
+      "url" $home
+      "jobTitle" $jobTitle
+      "description" $site.Params.description
+      "knowsAbout" $knowsAbout
+      "sameAs" $sameAs
+-}}
+
+{{- /* ---- node 3: the page itself, typed by .Type ---- */ -}}
+{{- $type := .Type -}}
+{{- $isPost := and .IsPage (eq $type "posts") -}}
+{{- $isPostList := and (not .IsPage) (eq $type "posts") -}}
+
+{{- $page := dict -}}
+
+{{- if .IsHome -}}
+  {{- $page = dict
+        "@type" "ProfilePage"
+        "@id" $pageID
+        "url" .Permalink
+        "name" (printf "%s — %s" ($site.Params.author | default $site.Title) $jobTitle)
+        "description" $desc
+        "inLanguage" $lang
+        "isPartOf" (dict "@id" $websiteID)
+        "about" (dict "@id" $personID)
+        "mainEntity" (dict "@id" $personID)
+        "primaryImageOfPage" (dict "@type" "ImageObject" "url" $image "width" 1200 "height" 630)
+  -}}
+
+{{- else if $isPost -}}
+  {{- $published := .Date -}}
+  {{- $modified := .Lastmod | default .Date -}}
+  {{- $keywords := slice -}}
+  {{- with .Params.tags -}}
+    {{- if reflect.IsSlice . }}{{ $keywords = . }}{{ else }}{{ $keywords = slice . }}{{ end -}}
+  {{- end -}}
+  {{- $authors := slice (dict "@id" $personID) -}}
+  {{- $articleSection := "posts" -}}
+  {{- with .Params.categories -}}
+    {{- if reflect.IsSlice . }}{{ $articleSection = index . 0 }}{{ else }}{{ $articleSection = . }}{{ end -}}
+  {{- end -}}
+  {{- with .Params.author -}}
+    {{- if reflect.IsSlice . -}}
+      {{- $authors = slice -}}
+      {{- range . }}{{ $authors = $authors | append (dict "@type" "Person" "name" .) }}{{ end -}}
+    {{- else -}}
+      {{- $authors = slice (dict "@type" "Person" "name" .) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $page = dict
+        "@type" "BlogPosting"
+        "@id" $pageID
+        "url" .Permalink
+        "headline" ($title | truncate 110 | htmlUnescape)
+        "description" $desc
+        "inLanguage" $lang
+        "datePublished" ($published.Format "2006-01-02T15:04:05Z07:00")
+        "dateModified" ($modified.Format "2006-01-02T15:04:05Z07:00")
+        "author" $authors
+        "publisher" (dict "@id" $personID)
+        "image" (dict "@type" "ImageObject" "url" $image "width" 1200 "height" 630)
+        "isPartOf" (dict "@id" $websiteID)
+        "mainEntityOfPage" (dict "@id" $pageID)
+        "keywords" $keywords
+        "articleSection" $articleSection
+  -}}
+
+{{- else if $isPostList -}}
+  {{- $items := slice -}}
+  {{- range $i, $p := first 10 .RegularPages -}}
+    {{- $items = $items | append (dict
+          "@type" "ListItem"
+          "position" (add $i 1)
+          "url" $p.Permalink
+          "name" ($p.Title | htmlUnescape)
+    ) -}}
+  {{- end -}}
+  {{- $page = dict
+        "@type" "CollectionPage"
+        "@id" $pageID
+        "url" .Permalink
+        "name" $title
+        "description" $desc
+        "inLanguage" $lang
+        "isPartOf" (dict "@id" $websiteID)
+        "about" (dict "@id" $personID)
+        "mainEntity" (dict "@type" "ItemList" "numberOfItems" (len $items) "itemListElement" $items)
+  -}}
+
+{{- else if eq $type "projects" -}}
+  {{- $page = dict
+        "@type" "CollectionPage"
+        "@id" $pageID
+        "url" .Permalink
+        "name" $title
+        "description" $desc
+        "inLanguage" $lang
+        "isPartOf" (dict "@id" $websiteID)
+        "about" (dict "@id" $personID)
+        "author" (dict "@id" $personID)
+  -}}
+
+{{- else if and .IsPage (eq $type "homelab") -}}
+  {{- $page = dict
+        "@type" "WebPage"
+        "@id" $pageID
+        "url" .Permalink
+        "name" $title
+        "description" $desc
+        "inLanguage" $lang
+        "isPartOf" (dict "@id" $websiteID)
+        "about" (dict "@id" $personID)
+        "author" (dict "@id" $personID)
+        "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+  -}}
+
+{{- else if .IsPage -}}
+  {{- $isAbout := false -}}
+  {{- with .File }}{{ if eq .ContentBaseName "about" }}{{ $isAbout = true }}{{ end }}{{ end -}}
+  {{- $page = dict
+        "@type" (cond $isAbout "AboutPage" "WebPage")
+        "@id" $pageID
+        "url" .Permalink
+        "name" $title
+        "description" $desc
+        "inLanguage" $lang
+        "isPartOf" (dict "@id" $websiteID)
+        "about" (dict "@id" $personID)
+        "author" (dict "@id" $personID)
+        "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+  -}}
+
+{{- else -}}
+  {{- $page = dict
+        "@type" "CollectionPage"
+        "@id" $pageID
+        "url" .Permalink
+        "name" $title
+        "description" $desc
+        "inLanguage" $lang
+        "isPartOf" (dict "@id" $websiteID)
+  -}}
+{{- end -}}
+
+{{- $schema := dict
+      "@context" "https://schema.org"
+      "@graph" (slice $website $person $page)
+-}}
+
+<script type="application/ld+json">{{ $schema | jsonify (dict "indent" "  ") | safeJS }}</script>
