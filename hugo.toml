@@ -1,4 +1,4 @@
-baseURL = "https://borjaip.github.io"
+baseURL = "https://borjaip.com/"
 title = "BorjaIP"
 theme = "hugo-coder"
 locale = "en"
