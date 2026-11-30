@@ -10,7 +10,7 @@
   Override knobs (all optional, set in hugo.toml under [params]):
     personKnowsAbout  = ["...", "..."]   # replaces the default list
     social            = [...]            # sameAs is derived from these URLs
-    images            = ["images/og-image.png"]
+    images            = ["images/og-image.jpg"]
 
   Install as: layouts/partials/schema.html
   Called from: layouts/partials/head/extensions.html
@@ -42,7 +42,7 @@
 {{- /* ---- shared image (site-wide social card) ---- */ -}}
 {{- $image := "" -}}
 {{- with $site.Params.images }}{{ $image = index . 0 | absURL }}{{ end -}}
-{{- if not $image }}{{ $image = "images/og-image.png" | absURL }}{{ end -}}
+{{- if not $image }}{{ $image = "images/og-image.jpg" | absURL }}{{ end -}}
 
 {{- $jobTitle := "" -}}
 {{- with $site.Params.info -}}
