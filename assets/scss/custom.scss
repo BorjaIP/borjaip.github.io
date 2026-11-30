@@ -507,7 +507,7 @@ body:has(.about) .content::before {
     position: absolute;
     inset: 0;
     background: url("/images/texture.jpg") center / cover no-repeat;
-    opacity: 0.18;
+    opacity: 0.10;
     pointer-events: none;
     z-index: -1;
     mask-image: radial-gradient(ellipse 60% 70% at 50% 40%, #000 0%, transparent 80%);
@@ -516,6 +516,6 @@ body:has(.about) .content::before {
 
 @media (max-width: 640px) {
     body:has(.about) .content::before {
-        opacity: 0.13;
+        opacity: 0.08;
     }
 }
