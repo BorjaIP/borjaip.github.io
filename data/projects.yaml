@@ -7,6 +7,7 @@ now:
     url: https://github.com/BorjaIP/prism
     desc: Terminal UI for reviewing GitHub PRs, with a file tree, delta diffs and AI summaries.
     tags: [Python, Textual, TUI]
+    tag: prism
   - name: Meridian
     url: https://github.com/BorjaIP/meridian
     desc: Framework for human-agent collaboration, in Human in the Loop and Agent Loop modes.
