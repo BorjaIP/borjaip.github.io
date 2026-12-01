@@ -62,6 +62,10 @@ jobs:
       - name: Configure Git
         run: git config core.quotepath false
       - name: Build with Hugo
+        env:
+          # Public project key (it ends up in the HTML). Kept as a secret only
+          # so no key-shaped string sits in the repository.
+          POSTHOG_KEY: ${{ secrets.POSTHOG_KEY }}
         run: |
           hugo \
             --gc \

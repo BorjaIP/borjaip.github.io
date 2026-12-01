@@ -56,3 +56,6 @@
 
 {{- /* 4. One JSON-LD @graph per page: WebSite + Person + page node. */}}
 {{ partial "schema.html" . }}
+
+{{- /* 5. Analytics (PostHog, cookieless). Key in hugo.toml; unset emits nothing. */}}
+{{ partialCached "head/analytics.html" . }}
