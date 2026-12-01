@@ -11,6 +11,11 @@
       <label class="menu-button float-right" for="menu-toggle">
         <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
       </label>
+      <div class="socials float-right">
+        {{ range sort .Site.Params.social "weight" }}
+          <a href="{{ .url }}" data-outbound="{{ lower .name }}"{{ with .target }} target="{{ . }}"{{ end }} rel="{{ .rel | default "noopener noreferrer" }}me">{{ lower .name }} ↗</a>
+        {{ end }}
+      </div>
       <ul class="navigation-list">
         {{ with .Site.Menus.main}}
           {{ range sort . }}

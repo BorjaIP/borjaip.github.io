@@ -1,0 +1,15 @@
+{{ define "content" }}
+<section class="container">
+  <div class="who">
+    <h1>{{ site.Params.author }}</h1>
+    {{ .Content }}
+    <dl class="facts">
+      <div><dt>Currently</dt><dd>{{ site.Params.now.currently }}</dd></div>
+      <div><dt>Focus</dt><dd>{{ site.Params.now.focus }}</dd></div>
+      <div><dt>Based in</dt><dd>{{ site.Params.now.based }}</dd></div>
+    </dl>
+    <p class="say"><a href="mailto:{{ site.Params.gravatar }}">say hi ↗</a></p>
+  </div>
+  {{ partial "projects-list.html" . }}
+</section>
+{{ end }}
