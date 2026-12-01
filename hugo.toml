@@ -54,6 +54,17 @@ customJS = []
 # Custom remote JS files
 customRemoteJS = []
 
+# PostHog project key. It is public by design — it ships in the HTML of every
+# client — but it lives in the POSTHOG_KEY environment variable (the deploy
+# workflow reads it from a repository secret), so no key-shaped string sits in
+# this repo. Set it here only for a local build: export POSTHOG_KEY=phc_...
+posthog_key = ""
+
+[params.now]
+currently = "AI/Data Platform @ Fever"
+focus = "MLOps · Kubernetes · RAG · agents"
+based = "Madrid"
+
 [taxonomies]
 category = "categories"
 series = "series"
@@ -106,11 +117,6 @@ target = "_blank"
 label = ":uk:"
 
 [[languages.en.menu.main]]
-name = "Projects"
-weight = 1
-url = "projects/"
-
-[[languages.en.menu.main]]
 name = "Homelab"
 weight = 2
 url = "homelab/"
@@ -139,3 +145,9 @@ url = "about/"
 # name = "Contact me"
 # weight = 5
 # url = "contact/"
+
+# The analytics partial reads the public PostHog key from this variable so no
+# key-shaped string lives in the repo. Hugo only exposes whitelisted variables
+# to templates (defaults kept).
+[security.funcs]
+getenv = ['^HUGO_', '^CI$', '^POSTHOG_KEY$']
