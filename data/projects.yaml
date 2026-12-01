@@ -15,6 +15,7 @@ now:
     url: https://github.com/BorjaIP/prism
     desc: Terminal UI for reviewing GitHub PRs, with a file tree, delta diffs and AI summaries.
     tags: [Python, Textual, TUI]
+    tag: prism
   - name: Baton
     url: https://github.com/BorjaIP/baton
     desc: "Go daemon and wire protocol so several agents can coordinate on one repo: file locks, ULID ordering, a Unix socket."
