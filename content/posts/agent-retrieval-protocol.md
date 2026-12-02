@@ -230,7 +230,10 @@ week. What I do not want to give up is the shape of it: a command that answers w
 one block that nobody reformats and a model that filters candidates instead of ordering them.
 
 The corollary is the boring one. Ten years of notes are worth nothing if the agent reading
-them cannot tell "the vault does not know" from "the search missed". Everything else here,
-including my numbers, is an implementation detail. The contract and the code are in the
-[repo](https://github.com/BorjaIP/pkm), if you want to run the same command against your own
-notes.
+them cannot tell "the vault does not know" from "the search missed".
+
+I would not copy my numbers. Five candidates and a threshold of 0.5 are what worked with my
+notes: yours are probably shorter, or longer, or written in another language and they will
+want another number. Put a verdict in front of your own vault, try it against the questions
+you actually ask and keep what survives. That is the whole exercise and it is a lot more
+useful than my settings.
