@@ -2,51 +2,77 @@
 title = "Teaching my agents to say 'I don't know'"
 date = 2026-12-02
 draft = false
-description = "How I turned the retrieval rules of my Second Brain into a protocol any agent can run, why the reranker is a filter and not a ranking key, and what 41 labelled questions, 10k notes and 100k notes actually measured."
+description = "How I turned the retrieval rules of my Second Brain into a contract any agent can run, why the reranker is a filter and not a ranking key and what 41 labelled questions, 10k notes and 100k notes actually measured."
 tags = ["pkm", "retrieval", "agents", "jev", "hermes", "benchmark"]
 categories = ["devlog"]
 +++
 
-My knowledge base is a folder of Markdown files. 908 notes, a concept registry, a catalog,
-a log. For a year the rule I gave every agent working on it was a sentence: *check
-the vault before answering*. A sentence in a prompt is a suggestion. Some days it was
-followed, some days the model went straight to the web, and the worst days it invented a
-fact that the vault would have answered in three lines.
+My Second Brain is a folder of Markdown files. Over a thousand notes now, plus a concept
+registry, a catalog and a log. The oldest note in it is from 2016 and the repository that
+publishes it dates from 2023. If you want to see what that looks like from the outside, the
+public half lives at [borjaip.com/pkm](https://borjaip.com/pkm/): those are my notes on
+infrastructure, data, AI and the tools I keep breaking.
 
-The fix was not a better prompt. It was making the vault answer a question of its own
-before the model is allowed to speak: **does the vault cover this?** That answer is now a
-command, the command prints a block of text, and every agent I use reads that block. This
-post is how it works, and what I measured when I stopped trusting my own intuition about
-ranking.
+I have tried a fair number of knowledge tools over the years, from Roam to Notion and a long
+detour through Apple Notes. I always end up back in Obsidian. Plain files, no database,
+everything still readable in ten years with nothing but a text editor. That constraint is
+the reason this post exists: when your knowledge is files, retrieval is something you can
+build, measure and fix yourself.
+
+For a year the rule I gave every agent working on the vault was a sentence: *check the
+vault before answering*. A sentence in a prompt is a suggestion. Some days it was followed. Some days the model went straight to the web. The worst days it
+invented a fact that the vault would have answered in three lines.
+
+The fix was not a better prompt. It was making the vault answer a question of its own before
+the model is allowed to speak: **does the vault cover this?** That answer is now a command,
+the command prints a block of text and every agent I use reads that block.
 
 ## The failure I wanted to kill
 
 A grep returns nothing for two very different situations. One: the vault has no note on the
-topic, and the honest answer is "I don't know, let's look elsewhere". Two: the grep was bad,
-the words did not match, and the note is sitting there. Both look identical from the inside
-of a context window, and both feel like permission to improvise.
+topic and the honest answer is "I don't know, let's look elsewhere". Two: the grep was bad,
+the words did not match and the note is sitting there. Both look identical from inside a
+context window and both feel like permission to improvise.
 
 So the protocol starts from the opposite side. Before searching, the agent asks whether the
-vault can answer at all. Three possible verdicts and three obligations:
+vault can answer at all. Three verdicts and three obligations:
 
 | Verdict | What the agent has to do |
 |---|---|
 | `covered` | Read the cited note, answer from it, cite its path |
 | `partial` | Answer what exists and say explicitly what the vault does not settle |
-| `no coverage` | Say the vault does not cover it. Going outside is allowed only deliberately, and must be declared |
+| `no coverage` | Say the vault does not cover it. Going outside is allowed only deliberately and must be declared |
 
 The exit code carries the same information, `0 / 2 / 3`, so a script can gate on it. A
 non-zero exit is not a failure, it is the verdict.
 
-## One command, one block
+## What a contract means here
 
-Everything is one Python script with no dependencies outside the standard library:
+I use the word contract in a narrow sense and it is the part of this design I would keep
+even if I threw the rest away.
 
-```bash
-python3 .claude/scripts/answerable.py --context "what do I have on Kafka?"
-```
+A contract is the **shape of the exchange between the vault and whoever is asking**, written
+down once and obeyed by both sides:
 
-and it prints exactly this shape:
+- **One command produces it.** `answerable.py --context "<question>"`. No flags required, no
+  configuration, no state. If a caller can run a shell it can use the protocol.
+- **One block comes out.** A fixed header, a coverage verdict, an optional rerank line,
+  then one line per candidate with its path, its score and the terms that matched. The block
+  is text on purpose: it survives copy-paste, logs and cron jobs.
+- **The block creates obligations.** Each verdict says what the caller must do next. That is
+  the part a prompt cannot enforce: the caller is not free to reinterpret `no coverage` as
+  "probably fine, guess anyway".
+- **The caller never reformats it.** The hook injects the stdout verbatim. If two systems
+  format the same contract they will disagree within a month, so there is exactly one
+  formatter and many callers.
+
+That last point is the cheapest architectural win in the project. Before, the hook built its
+own context block in Python and `answerable.py` built another one for humans. The two
+drifted: one printed scores and the other did not, one listed owners and the other listed
+paths. Now the hook is fifteen lines that shell out and inject text. Every improvement in
+the script reaches every agent at once.
+
+This is what comes out, for a question about the domain plan:
 
 ```
 [second-brain] Borja's standing order: ALWAYS consult the Second Brain before ...
@@ -57,45 +83,71 @@ Jev rerank: jev+local, 3 of 5 kept, answerable 0.94, gate open. Read only the ke
 Read the note that owns the concept before answering; cite its path.
 ```
 
-The important design choice is that this block is **the same text for every agent**. Hermes
-runs it from a `pre_llm_call` hook and injects the output; Claude Code runs the command
-because `AGENTS.md` tells it to; a cron script can pipe it into a prompt. There is no second
-implementation to drift. The hook has no formatting logic of its own any more, it calls the
-script and injects stdout, and keeps only a degraded fallback for when the script is
-missing.
+The contract file lives at
+[docs/retrieval-protocol.md](https://github.com/BorjaIP/pkm/blob/main/docs/retrieval-protocol.md),
+outside any vendor folder, because Hermes, Claude Code, Codex and a shell script all read it.
 
-That was the second lesson, and it came free: if two systems format the same contract, they
-will disagree within a month. One formatter, many callers.
+## The retrieval protocol, step by step
 
-## Why the words matter more than the vectors
+The protocol is four decisions in a fixed order and each one is allowed to say "stop".
 
-I did not reach for embeddings. What I reached for first was a table.
+![From a question to a cited answer: the retrieval protocol](/images/agent-retrieval-flow.svg)
 
-The vault is written in English, the questions arrive in Spanish. "Calefacción" appears in
-no note title because the note is called *Heating*. "Reservas" is not in the gym note either.
-A lexical matcher gives the same confidence to a synonym as to a real term, which is to say,
-none. So there is a hand-certified registry, `wiki/ontology.md`: one row per concept, the
-words a person actually says, the single note that owns the concept, and a date on which a
-human confirmed the row.
+**One, the terms.** The question is normalised the way the vault is: lowercased, accents
+folded, Spanish stop-words removed. Nothing clever happens here and that is deliberate.
+Every later step depends on these words being the ones a human would actually use.
 
-That table does most of the work that people expect a vector database to do, it costs
-nothing to run, and when a question comes back "no coverage" although the vault does contain
-it, the fix is one alias, not a better embedding model. `ontology.py` validates the file:
-owners must exist, aliases must not collide.
+**Two, the registry.** `wiki/ontology.md` is a hand-written table mapping the words people
+say to the note that owns the concept. "Calefacción" points at *Heating*. "Reservas" points
+at the gym note. Each row carries the date a human confirmed it and `ontology.py` refuses an
+owner that does not exist. This is not semantic search: it is a table I can read, correct
+and argue with.
 
-On top of that there is a BM25 index (a plain-file, lock-free build under `wiki/.index`),
-fused with the registry hits and title/alias matches through reciprocal rank fusion. Five
-candidates come out. That is the list the agent was supposed to read.
+**Three, the index.** BM25 over the whole vault plus a title and alias boost, fused with the
+registry hits through reciprocal rank fusion and capped at five candidates. Five is a
+deliberate number: it is roughly what fits into a prompt without the model skimming.
 
-## Then I measured the reranker, and it was wrong in an interesting way
+**Four, the rerank.** Optional and off by default. A small decision model, Jev, scores each
+candidate for relevance and screens the passage for injected instructions. It does not
+reorder the list. The next section is the measurement that explains why.
 
-I use a small decision model, Jev, for cheap classification everywhere else. Reranking
-looked like the obvious job for it: take the five candidates, score them for relevance and
-for prompt injection, keep the good ones.
+Then the block. `answerable.py` renders the verdict and the paths, the caller injects it and
+the model answers with the note open.
 
-I had never measured it. So before enabling anything I wrote 41 labelled questions, each with
-the note that should answer it, and a harness that reports recall@1, recall@5, MRR, how many
-notes the agent would read and how many tokens of note text that means.
+The protocol is deliberately not a vector search. When it misses, the fix is one alias in a
+table or a wider corpus, both of which a human can review. A bad embedding only gives you a
+confident neighbour and I have no way to audit why it was chosen.
+
+## The hook, or why a rule needs a machine
+
+Everything above is a voluntary call and a voluntary call under load is a skipped call. So
+the part that makes this real is not the script, it is the hook: Hermes runs the command
+before every single turn and injects the block as context, whether the model asked for it or
+not.
+
+A hook is just a function the host calls at a known moment. This one is attached to
+`pre_llm_call`, which happens after your message arrives and before the model starts
+reasoning, so the block is already in the prompt when the answer is planned. I keep the
+adapter in the vault repository itself, at
+[`integrations/hermes/vault-first-guard/`](https://github.com/BorjaIP/pkm/tree/main/integrations/hermes/vault-first-guard),
+with its own README, because an adapter you cannot read is indistinguishable from magic.
+
+Three properties matter in a hook like this. It **fails open**: a missing script, a timeout
+or an exception leaves the turn untouched, because coverage is an optimisation and never a
+blocker. It **skips** slash commands and one-word messages, so it does not tax a turn that
+cannot use it. And it **caches** the answer per question, because a retry should not pay
+twice. It never reads file bodies into the prompt, only paths and scores.
+
+Not every agent gets a hook. Claude Code, Codex, a cron job or a shell loop read the same
+block because the command is in `AGENTS.md`, which is the file every one of them already
+loads. The hook is the part that cannot be skipped, everything else is the part that can.
+
+## Then I measured the reranker and it was wrong in an interesting way
+
+Reranking looked like the obvious job for a small model: take five candidates, score them,
+keep the good ones. I had never measured it, so before enabling anything I wrote 41 labelled
+questions, each with the note that should answer it, plus a harness reporting recall@1,
+recall@5, MRR and how many notes the agent would read.
 
 The first result was embarrassing:
 
@@ -107,44 +159,47 @@ The first result was embarrassing:
 | Filter + pin BM25#1 and Jev#1 | **0.878** | **0.927** | **2.61** | **3,876** |
 
 Letting the reranker order the list **halves recall@1**. The reason is boring once you see
-it: a short atomic note (`Kubernetes`, five hundred tokens) never out-scores a long private
-note that happens to mention Kubernetes. Relevance scores reward density of content, and my
-vault's atomic notes are deliberately thin. The reranker was answering "is this passage about
-the topic" and I was reading it as "is this the note I need".
+it: a short atomic note of five hundred tokens never out-scores a long private note that
+happens to mention Kubernetes. Relevance rewards density and my atomic notes are
+deliberately thin. The reranker was answering "is this passage about the topic" and I was
+reading it as "is this the note I need".
 
-But its judgement as a *filter* is good, and that is where the tokens are. Keeping the
-lexical order, dropping what Jev scores below 0.5, and pinning two notes that must never be
-discarded — the lexicon's first and Jev's first — gives the same recall as the baseline while
-cutting the note text the agent reads by 60 %.
+Its judgement as a **filter** is good though and that is where the tokens are. Keep the
+lexical order, drop whatever Jev scores below 0.5 and pin two notes that must never be
+discarded: the first from BM25 and the first from Jev. Recall stays at the baseline and the
+note text the agent reads falls by 60 %.
 
-The pins are the part I would not have guessed. Without them, the filter throws away the
-correct note whenever Jev scores it 0.49 instead of 0.51, and recall@5 drops from 0.93 to
-0.68. Two notes of insurance, and the difference between a toy and something I leave on.
+The pins are the part I would not have guessed. Without them the filter throws away the
+correct note whenever Jev scores it 0.49 instead of 0.51 and recall@5 drops from 0.93 to
+0.68. Two notes of insurance are the difference between a toy and something I leave on.
 
-## The metric nobody talks about: how much someone actually reads
+## The number nobody talks about: how much someone actually reads
 
-Recall is a proxy. What I care about is how much text the model has to read before answering,
-because that is the bill and the latency.
+Recall is a proxy. What I care about is how much text the model has to read before it
+answers, because that is the bill and the latency.
 
-On my vault, per question:
+On my vault, per question: five candidates in and **2.6 notes out**; **9,738 down to 3,876
+tokens** of note text, a 60 % cut; Jev at **$0.00006** and **220 ms** at the median; and the
+gate closing on roughly one question in six.
 
-- five candidates in, **2.6 notes out**;
-- **9,738 → 3,876 tokens** of note text, a 60 % cut;
-- Jev costs **$0.00006** and **220 ms** at p50;
-- the gate closes on roughly one question in six, and when it closes the answer stops
-  pretending.
-
-That last one is the real product. Seven of my forty-one questions were answered by a note
-that BM25 ranked first and that had nothing to do with the question — the worst case was
-"restaurants with booking verification", where the lexical matcher was *covered 0.80* and
-every single candidate was noise. Jev said 0.24, selected nothing, and the gate closed. The
-agent then said out loud that the vault does not cover it, which is the only correct answer.
+That last one is the real product. Several of my forty-one questions were answered by a note
+that BM25 ranked first and that had nothing to do with the question. The worst case was
+"restaurants with booking verification", where the lexical matcher reported *covered 0.80*
+and every single candidate was noise. Jev scored 0.24, selected nothing and the gate closed.
+The agent then said out loud that the vault does not cover it, which is the only correct
+answer available.
 
 ## What happens when the vault grows
 
-A protocol that only works on 900 notes is a hobby. I generated synthetic vaults of 10,000
-and 100,000 notes with the same size distribution as mine (median 2.1k characters, mean
-3.7k) and measured the same command:
+A protocol that only works on nine hundred notes is a hobby. My vault is past a thousand and
+it grows fast now: the tracking I built feeds the index with everything I read, every session
+and every decision, so the raw number climbs much faster than it used to. I also prune
+aggressively, because a model left alone will happily write the same idea five times in
+slightly different words and a vault full of paraphrases retrieves worse than a small one.
+
+To see what "much faster" costs, I generated synthetic vaults of 10,000 and 100,000 notes
+with the same size distribution as mine (median 2.1k characters, mean 3.8k) and measured the
+same command:
 
 | Corpus | Cold, no index | Index build | Warm, with index | Index query only | Index size |
 |---|---|---|---|---|---|
@@ -154,44 +209,24 @@ and 100,000 notes with the same size distribution as mine (median 2.1k character
 
 The shape is what matters. Without an index the cost is linear in the corpus and unusable
 past a few thousand notes: eighty-four seconds to answer one question. With the index the
-same question is under a second at a hundred thousand notes, and the five candidates are
+same question is under a second at a hundred thousand notes and the five candidates are
 still five.
 
 The warm column at 100k is worth reading twice, because it is not the ranking. Ranking takes
-0.90 s; the other 11.5 s is the freshness check — the script hashes every source file to know
-whether the index still matches the vault, because a stale index must never decide an answer.
-That check is linear by design, and at a hundred thousand notes it becomes the bill. My next
-fix is not a faster index, it is a cheaper proof that the index is current.
+0.90 s and the other 11.5 s is the freshness check: the script hashes every source file to
+know whether the index still matches the vault, because a stale index must never decide an
+answer. That check is linear by design and at a hundred thousand notes it becomes the bill.
+My next fix is not a faster index, it is a cheaper proof that the index is current.
 
-And the reranker still costs the same 220 ms whether the vault has ten thousand notes or a
-hundred thousand, because it only ever sees five passages. That is the argument for filtering
-*after* candidate generation rather than scoring the corpus with a model: the expensive part
-scales with the corpus, the cheap judgement does not.
-
-## What I got wrong on the way, and what I would tell you
-
-Three things, in order of how much time they cost me.
-
-**One: I put the contract in a vendor folder.** It lived in `.claude/`, which is where Claude
-Code looks for skills. Hermes does not read it there, Codex does not read it there, and a
-human does not look there either. It now lives in `docs/`, `AGENTS.md` is the entry point that
-points at it, and `.claude/` keeps only what a loader requires. Vendor folders hold loaders,
-`docs/` holds contracts, scripts hold behaviour. That sentence saved me a rewrite.
-
-**Two: I trusted a threshold I had not measured.** A reranker threshold is a number that
-feels principled and is actually a guess until you have labels. Mine are 41 questions and a
-harness that exits non-zero when a change makes recall worse. It is not a research setup, it
-is twenty minutes of work, and it is the difference between a feature and a decoration.
-
-**Three: I almost shipped the wrong thing because it demoed better.** Ordering by the
-reranker *looks* smarter in a demo: the list is visibly reordered, the scores are printed,
-everything feels alive. It is also four hundred points of recall worse than doing nothing.
-The demo is not the measurement.
+And the reranker costs the same 220 ms whether the vault has ten thousand notes or a hundred
+thousand, because it only ever sees five passages. That is the argument for filtering after
+candidate generation instead of scoring the corpus with a model: the expensive part scales
+with the corpus and the cheap judgement does not.
 
 ## The rule I keep
 
 > A verdict before an answer. A filter before a ranking. A label set before a threshold.
 
-That is the whole protocol, and it fits in one file. If you keep a knowledge base and you let
+That is the whole protocol and it fits in one file. If you keep a knowledge base and you let
 agents answer from it, the thing worth copying is not my script. It is the contract: make the
-system say *no coverage* out loud, and make every agent obey that answer.
+system say *no coverage* out loud and make every agent obey that answer.
