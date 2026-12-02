@@ -223,10 +223,14 @@ thousand, because it only ever sees five passages. That is the argument for filt
 candidate generation instead of scoring the corpus with a model: the expensive part scales
 with the corpus and the cheap judgement does not.
 
-## The rule I keep
+## What stays
 
-> A verdict before an answer. A filter before a ranking. A label set before a threshold.
+The script will change. The freshness check is first on the list and the registry grows every
+week. What I do not want to give up is the shape of it: a command that answers with a verdict,
+one block that nobody reformats and a model that filters candidates instead of ordering them.
 
-That is the whole protocol and it fits in one file. If you keep a knowledge base and you let
-agents answer from it, the thing worth copying is not my script. It is the contract: make the
-system say *no coverage* out loud and make every agent obey that answer.
+The corollary is the boring one. Ten years of notes are worth nothing if the agent reading
+them cannot tell "the vault does not know" from "the search missed". Everything else here,
+including my numbers, is an implementation detail. The contract and the code are in the
+[repo](https://github.com/BorjaIP/pkm), if you want to run the same command against your own
+notes.
