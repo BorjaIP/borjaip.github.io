@@ -4,22 +4,21 @@ updated: December 2026
 # What I'm working on right now.
 now:
   - name: Medha
-    url: /medha/
-    desc: "Medha keeps a task ledger as plain Markdown in your vault. A task cannot close without a run, a commit and a link to the evidence, so every agent that says it finished has to show it. No service, no database."
+    url: https://borjaip.com/medha/
+    desc: "A task ledger in plain Markdown: nothing closes without a receipt."
     tags: [Markdown, Agents, Local-first]
+  - name: Chakshu
+    url: https://github.com/BorjaIP/chakshu
+    desc: "Searches your Markdown vault and answers with the line to cite, or says it is not there."
+    tags: [Python, RAG, Retrieval]
   - name: Prism
     url: https://github.com/BorjaIP/prism
     desc: Terminal UI for reviewing GitHub PRs, with a file tree, delta diffs and AI summaries.
     tags: [Python, Textual, TUI]
-  - name: Meridian
-    url: https://github.com/BorjaIP/meridian
-    desc: Framework for human-agent collaboration, in Human in the Loop and Agent Loop modes.
-    tags: [Python, SDD, Agents]
-    tag: meridian   # posts tagged "meridian" are linked from this project
-  - name: Budget App
-    url: https://github.com/BorjaIP/budget-app
-    desc: Local-first personal finance tracker that replaces spreadsheets. No cloud, no SaaS.
-    tags: [Python, Reflex, SQLite]
+  - name: Baton
+    url: https://github.com/BorjaIP/baton
+    desc: "Go daemon and wire protocol so several agents can coordinate on one repo: file locks, ULID ordering, a Unix socket."
+    tags: [Go, Protocol, Concurrency]
 
 # Evergreen: always there and always evolving.
 baselines:
@@ -39,3 +38,4 @@ baselines:
     url: https://github.com/BorjaIP/opstoolkit
     desc: Production-grade infra scripts, Helm charts and Terraform modules. My DevOps Zettelkasten.
     tags: [Docker, Kubernetes, Helm, Terraform]
+    tag: opstoolkit

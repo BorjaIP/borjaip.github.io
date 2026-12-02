@@ -1,0 +1,14 @@
+{{ define "content" }}
+<section class="container">
+  <div class="who">
+    <h1>{{ site.Params.author }}</h1>
+    {{ with site.Params.position }}<p class="position">{{ . }}</p>{{ end }}
+    <div class="hero-socials">
+      {{ range sort .Site.Params.social "weight" }}
+        <a class="social-link" href="{{ .url }}" data-outbound="{{ lower .name }}"{{ with .target }} target="{{ . }}"{{ end }} rel="{{ .rel | default "noopener noreferrer me" }}" aria-label="{{ .name }}" title="{{ .name }}"><i class="{{ .icon }}" aria-hidden="true"></i></a>
+      {{ end }}
+    </div>
+  </div>
+  {{ partial "projects-list.html" . }}
+</section>
+{{ end }}
