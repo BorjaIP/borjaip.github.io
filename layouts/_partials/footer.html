@@ -1,0 +1,5 @@
+<footer class="footer">
+  <section class="container">
+    © {{ with .Site.Params.since }}{{ . }}–{{ end }}{{ now.Year }} {{ .Site.Params.author }}
+  </section>
+</footer>
