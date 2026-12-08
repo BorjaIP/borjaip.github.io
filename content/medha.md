@@ -35,7 +35,7 @@ pick:
     icon: "anthropic"
     caption: "Paste this prompt"
     desc: "No plugin to install. The session reads the repository and sets the skills up itself."
-    code: "Install Medha from https://github.com/BorjaIP/medha — read its README, add the skills for this session and stop when medha-status passes."
+    code: "Install Medha from https://github.com/BorjaIP/medha. Read its README, add the skills for this session and stop when medha-status passes."
     steps:
       - "Paste the prompt into a session and let it work through the README."
       - "Open a new session: a running one keeps the skills it loaded."
@@ -44,7 +44,7 @@ pick:
     icon: "openai"
     caption: "Paste this prompt"
     desc: "The same prompt. Same repository, same three skills, different assistant."
-    code: "Install Medha from https://github.com/BorjaIP/medha — read its README, add the skills for this session and stop when medha-status passes."
+    code: "Install Medha from https://github.com/BorjaIP/medha. Read its README, add the skills for this session and stop when medha-status passes."
     steps:
       - "Paste the prompt. The installer targets Codex instead of Claude Code."
       - "Open a new session so it reads the skills it just got."
@@ -53,7 +53,7 @@ pick:
     icon: "x"
     caption: "Paste this prompt"
     desc: "Medha needs no plugin here: an agent that can read a file and run a shell is enough."
-    code: "Install Medha from https://github.com/BorjaIP/medha — read its README, add the skills for this session and stop when medha-status passes."
+    code: "Install Medha from https://github.com/BorjaIP/medha. Read its README, add the skills for this session and stop when medha-status passes."
     steps:
       - "Paste the prompt. There is nothing to install beforehand."
       - "Start a new chat so the tools it just wrote are loaded."
@@ -87,7 +87,7 @@ features:
   - title: "A ledger, not a to-do app"
     desc: "Each task keeps its run block: repository, branch, base commit, start and end. The trace points at commits, pull requests and notes."
   - title: "Built for the agentic loop"
-    desc: "An afternoon of agent work is ten branches nobody reads. The ledger is the guardrail: agent, branch, base commit, outcome — in one file."
+    desc: "An afternoon of agent work is ten branches nobody reads. The ledger is the guardrail: agent, branch, base commit, outcome in one file."
   - title: "Any agent that can read a file"
     desc: "No API, no SDK, no runtime to host. Claude Code, Codex, Hermes, Pi, or anything that reads Markdown."
 notfor:
