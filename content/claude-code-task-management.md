@@ -1,17 +1,17 @@
 +++
 title = "Task management for coding agents"
 slug = "claude-code-task-management"
-description = "How to keep track of tasks across Claude Code, Codex and Hermes: the built-in todo list, Task Master, Beads and Medha, and what each one is actually for."
+description = "How to keep track of tasks across Claude Code, Codex and Hermes: the built-in todo list, Task Master, Beads and Medha and what each one is actually for."
 keywords = ["claude code task management", "claude code todo list", "codex task management", "hermes agent task management", "ai agent task tracker"]
 faq = [
   { q = "Does Claude Code have a task list?", a = "Yes. It keeps a session todo list that lives in memory and disappears when the session ends, so it is useful while one agent works and it is not a record of what got done." },
-  { q = "Does this work with Codex and Hermes?", a = "Yes. Medha has no server and no API: any agent that can read a file and run a shell can use it. There are skills for Claude Code and Codex, and a Hermes plugin with seven tools." },
+  { q = "Does this work with Codex and Hermes?", a = "Yes. Medha has no server and no API: any agent that can read a file and run a shell can use it. There are skills for Claude Code and Codex and a Hermes plugin with seven tools." },
   { q = "Which one should I use?", a = "Use the built-in list for a single session. Use Beads when the dependency graph is the hard part. Use Medha when the hard part is believing an agent finished." }
 ]
 +++
 
 Every coding agent now keeps a task list. The problem was never starting one: it is that the list
-ends when the terminal does, and the next session starts from nothing.
+ends when the terminal does and the next session starts from nothing.
 
 There are four honest options.
 
@@ -31,11 +31,11 @@ question that survives the session.
 skills up itself:
 
 > Install Medha from https://github.com/BorjaIP/medha — read its README, add the skills for this
-> session, and stop when medha-status passes.
+> session and stop when medha-status passes.
 
 **Codex** — the same prompt. Same repository, same three skills, different assistant.
 
-**Hermes** — one command, and the plugin stays enabled:
+**Hermes** — one command and the plugin stays enabled:
 
 ```
 hermes plugins install BorjaIP/medha#hermes --enable
@@ -54,7 +54,7 @@ what got done.
 ### Does this work with Codex and Hermes?
 
 Yes. Medha has no server and no API: any agent that can
-read a file and run a shell can use it. There are skills for Claude Code and Codex, and a Hermes
+read a file and run a shell can use it. There are skills for Claude Code and Codex and a Hermes
 plugin with seven tools.
 
 ### Which one should I use?

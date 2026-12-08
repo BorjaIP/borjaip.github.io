@@ -481,23 +481,55 @@
   }
 }
 
-// FAQ: the same questions the FAQPage node declares. Kept as a plain list so the
-// page still reads top to bottom with the rest of the sections.
+// FAQ: the same questions the FAQPage node declares, folded shut. The text stays
+// in the DOM (Google reads a collapsed <details> fine) but the page ends quiet.
 .pd-faq-list {
-  margin: 0;
   max-width: 62ch;
+}
 
-  dt {
-    margin: 0 0 .35rem;
+.pd-faq-item {
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  padding: .1rem 0;
+
+  &:last-child { border-bottom: 1px solid rgba(255, 255, 255, .08); }
+
+  summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.05rem 0;
     font-size: 1.5rem;
     color: #ededed;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker { display: none; }
+
+    // A plus that becomes a minus: the only affordance the block needs.
+    &::after {
+      content: "+";
+      flex: none;
+      color: var(--accent);
+      font-size: 1.7rem;
+      line-height: 1;
+      transition: transform 180ms ease;
+    }
+
+    &:hover { color: #fff; }
   }
 
-  dd {
-    margin: 0 0 1.6rem;
+  &[open] summary::after {
+    content: "\2212";
+  }
+
+  .pd-faq-a {
+    padding: 0 0 1.3rem;
     color: #a3a3a3;
     line-height: 1.7;
 
     code { font-size: .92em; }
+    p { margin: 0 0 .8rem; }
+    p:last-child { margin-bottom: 0; }
   }
 }

@@ -134,12 +134,14 @@
   {{- with $p.faq }}
   <section class="pd-faq">
     <h2 class="pd-section-label">Questions</h2>
-    <dl class="pd-faq-list">
+    <div class="pd-faq-list">
       {{- range . }}
-      <dt>{{ .q }}</dt>
-      <dd>{{ .a | markdownify }}</dd>
+      <details class="pd-faq-item">
+        <summary>{{ .q }}</summary>
+        <div class="pd-faq-a">{{ .a | markdownify }}</div>
+      </details>
       {{- end }}
-    </dl>
+    </div>
   </section>
   {{- end }}
 

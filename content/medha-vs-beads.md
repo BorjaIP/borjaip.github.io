@@ -6,7 +6,7 @@ keywords = ["beads alternative", "issue tracker for ai agents", "task ledger", "
 +++
 
 Beads and Medha solve the same complaint from opposite ends. An agent says it finished, you
-close the terminal, and the next session knows nothing. Beads keeps the plan for the agent.
+close the terminal and the next session knows nothing. Beads keeps the plan for the agent.
 Medha keeps the proof for you.
 
 | | Beads | Medha |
