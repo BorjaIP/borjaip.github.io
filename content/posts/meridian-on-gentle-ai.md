@@ -1,5 +1,5 @@
 +++
-title = "I rebuilt Meridian on top of Gentle AI"
+title = "Rebuilding the task ledger on Gentle AI"
 date = 2026-10-10
 draft = false
 description = "I've been using Gentle AI for a couple of months so I moved Meridian onto its ODD flow."

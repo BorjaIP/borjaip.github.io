@@ -131,6 +131,18 @@
   </section>
   {{- end }}
 
+  {{- with $p.faq }}
+  <section class="pd-faq">
+    <h2 class="pd-section-label">Questions</h2>
+    <dl class="pd-faq-list">
+      {{- range . }}
+      <dt>{{ .q }}</dt>
+      <dd>{{ .a | markdownify }}</dd>
+      {{- end }}
+    </dl>
+  </section>
+  {{- end }}
+
   {{- with $p.keywords }}
   <section class="pd-tags">
     <span class="pd-tags-label">TOPICS</span>

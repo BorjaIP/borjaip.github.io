@@ -1,8 +1,8 @@
 +++
-title = "Why I built Meridian"
+title = "Why I built a task ledger for my coding agents"
 date = 2026-04-04
 draft = false
-description = "I wanted my own SDD flow and a way to see what my agents actually did."
+description = "I wanted my own SDD flow and a record of what my agents actually did — the thing that later became Medha."
 tags = ["meridian", "agents", "hitl", "sdd", "obsidian"]
 categories = ["devlog"]
 series = ["Meridian"]

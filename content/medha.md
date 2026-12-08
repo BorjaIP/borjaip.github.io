@@ -12,6 +12,15 @@ note: "A task does not close on the agent's word, the same way nobody is hired o
 image: "/images/products/medha-hero"
 repo: "https://github.com/BorjaIP/medha"
 license: "https://opensource.org/licenses/MIT"
+faq:
+  - q: "What is a task ledger?"
+    a: "A file where each task carries what was asked, the run it belongs to and a trace to the evidence. Entries are not rewritten: a task is open or closed, and closing needs the proof."
+  - q: "Does it work with Claude Code, Codex and Hermes?"
+    a: "Yes. There is no server and no API: any agent that can read a file and run a shell can use it. Skills for Claude Code and Codex, a plugin for Hermes."
+  - q: "Where do the tasks live?"
+    a: "In your Obsidian vault, one folder per project: `project.md` is the ledger, `logs/` keeps the receipts and `notes/` the durable knowledge. No database, no port."
+  - q: "Is it free?"
+    a: "Yes. MIT licence, installed from the repository with pipx. Nothing to pay and nothing to host."
 pick:
   - name: "Hermes"
     icon: "hermes"

@@ -480,3 +480,24 @@
       linear-gradient(180deg, #0a0a0a 0%, rgba(10, 10, 10, .45) 20%, rgba(10, 10, 10, .55) 60%, #0a0a0a 100%);
   }
 }
+
+// FAQ: the same questions the FAQPage node declares. Kept as a plain list so the
+// page still reads top to bottom with the rest of the sections.
+.pd-faq-list {
+  margin: 0;
+  max-width: 62ch;
+
+  dt {
+    margin: 0 0 .35rem;
+    font-size: 1.5rem;
+    color: #ededed;
+  }
+
+  dd {
+    margin: 0 0 1.6rem;
+    color: #a3a3a3;
+    line-height: 1.7;
+
+    code { font-size: .92em; }
+  }
+}
