@@ -1108,3 +1108,28 @@ footer.footer a {
     opacity: 1;
   }
 }
+
+// Home hero: one topographic texture, shared with the social card and the
+// Bluesky/LinkedIn banners. Kept very low so the page still reads as flat black.
+.content {
+    position: relative;
+    isolation: isolate;
+}
+
+body:has(.who) .content::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("/images/texture.jpg") center / cover no-repeat;
+    opacity: 0.10;
+    pointer-events: none;
+    z-index: -1;
+    mask-image: radial-gradient(ellipse 60% 70% at 50% 40%, #000 0%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 40%, #000 0%, transparent 80%);
+}
+
+@media (max-width: 640px) {
+    body:has(.who) .content::before {
+        opacity: 0.08;
+    }
+}
