@@ -40,8 +40,13 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{{ .Site.Params.author }} — {{ $role }}">
-<meta name="twitter:image:alt" content="{{ .Site.Params.author }} — {{ $role }}">
+{{- /* The card alt describes the page, not always the person: a product page
+      sharing the site card under "Borja Irigoyen — AI Platform Engineer" tells
+      the reader nothing about what they are about to open. */ -}}
+{{- $alt := printf "%s — %s" .Site.Params.author $role -}}
+{{- if and .IsPage .Params.category }}{{ $alt = printf "%s — %s" .Title .Params.category }}{{ end -}}
+<meta property="og:image:alt" content="{{ $alt }}">
+<meta name="twitter:image:alt" content="{{ $alt }}">
 
 {{- /* 2. Twitter/X attribution. Handle lives in hugo.toml as params.twitter
       so it is edited in one place. Leave params.twitter unset to omit. */}}
