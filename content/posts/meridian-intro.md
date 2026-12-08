@@ -31,5 +31,6 @@ result. The status fields in the notes are the only thing we share. That's it.
 I'm still building all this. The idea is to plug in several SDD or RDD frameworks, launch any of them
 from any harness and have everything logged: where I ran it from, how and when.
 
-If you want the details, it's all in the [repo](https://github.com/BorjaIP/meridian)
-(and the [concepts doc](https://github.com/BorjaIP/meridian/blob/main/docs/concepts.md)).
+If you want the details, it's all in the [repo](https://github.com/BorjaIP/medha)
+(and the [concepts doc](https://github.com/BorjaIP/medha/blob/main/docs/concepts.md)).
+The project has a name now: [Medha](/medha/).

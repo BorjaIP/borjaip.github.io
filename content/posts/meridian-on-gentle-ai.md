@@ -65,5 +65,6 @@ The one-line install hasn't been run end to end either.
 ## What's next
 
 I'll keep iterating on it so it gets more features and a deeper Obsidian integration.
-If you want the details the whole rebuild is in [this PR](https://github.com/BorjaIP/meridian/pull/3)
-and the [repo](https://github.com/BorjaIP/meridian) has the docs.
+If you want the details the whole rebuild is in [this PR](https://github.com/BorjaIP/medha/pull/3)
+and the [repo](https://github.com/BorjaIP/medha) has the docs.
+What it is today: [Medha](/medha/).
