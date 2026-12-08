@@ -12,11 +12,11 @@ series = ["Building PRism"]
 
 I opened GitHub last week and the review requests tab said 820. Not a typo: 820 open pull
 requests where I'm the requested reviewer. Half of them are other people's terraform and
-charts, a good chunk are things I asked for myself and then never went back to, and a few
+charts, a good chunk are things I asked for myself and then never went back to and a few
 are the ones that actually matter this week.
 
 At that volume the bottleneck is not reading. I read fast enough. The bottleneck is
-deciding: which of these 820 gets the next twenty minutes, and which one can wait until
+deciding: which of these 820 gets the next twenty minutes and which one can wait until
 someone pings me on Slack. Every tool I tried answered the wrong question. GitHub wants me
 to open a page. Slack wants me to answer a notification. Both of them take me out of the
 terminal, which is where the diff, the tests and the editor already are.
@@ -27,10 +27,10 @@ Python, [Textual](https://textual.textualize.io/), one process, no server, no ac
 ## The queue
 
 The first screen is the point of the whole thing. Two tabs: **Review Requested**, which is
-a GitHub search for the PRs where I'm the reviewer, and **Recently Reviewed**, which is a
+a GitHub search for the PRs where I'm the reviewer and **Recently Reviewed**, which is a
 local list of what I already opened so I can come back without asking GitHub again.
 
-![The PR browser](/images/posts/prism-browser.webp) *Two tabs, a table with the CI and review state of each PR, and a preview of the body.*
+![The PR browser](/images/posts/prism-browser.webp) *Two tabs, a table with the CI and review state of each PR and a preview of the body.*
 
 `j` and `k` to move, `enter` to open, `o` to send it to the browser when I need the real
 thing. `d` removes something from *my* list without touching GitHub, which matters more
@@ -39,7 +39,7 @@ than it sounds: half of triage is deciding what I'm not going to review.
 ## The workspace
 
 Opening a PR gives four panels: the file tree with a per-file risk mark, the diff, the
-conversation, and what Claude makes of the file I'm looking at.
+conversation and what Claude makes of the file I'm looking at.
 
 ![The review workspace](/images/posts/prism-review.webp) *File tree, diff, thread and the AI read, side by side. `ctrl+m` expands whichever one I need to read properly.*
 
@@ -66,7 +66,7 @@ and I don't have to think about keys. There's an `api` backend if you'd rather p
 Anthropic directly.
 
 I want to be careful about what this is. It's a triage aid, not a reviewer: it reads one
-file at a time, it doesn't know what the PR is *for*, and it's been wrong in the ordinary
+file at a time, it doesn't know what the PR is *for* and it's been wrong in the ordinary
 ways models are wrong. What it does well is tell me where to start on a 40-file PR, which is
 exactly the thing I was bad at.
 
@@ -83,7 +83,7 @@ and the pink is the only thing that's coloured, so it always means "this is inte
 
 ## What broke when I actually used it
 
-Three things, and all three were invisible to the test suite until I opened a real PR:
+Three things and all three were invisible to the test suite until I opened a real PR:
 
 - A 39-file PR blew up on fetch, because PyGithub returns `None` for a file's `sha` on some
   responses and my model demanded a string. Any PR with such a file simply could not be
