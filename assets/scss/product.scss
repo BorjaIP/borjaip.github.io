@@ -1,0 +1,482 @@
+// Shell for the product pages: no site navbar, a single line back to the site.
+// Typography and palette are the site's on purpose; the chrome is not.
+.pd-shell {
+  .wrapper { max-width: 100%; padding: 0; }
+  // The theme makes .content a flex row, so two siblings (a hero band and the article) would sit
+  // side by side at half width. One column here; the band is a block like everything else.
+  // The band has to start at the very top of the viewport, so the shell stops padding and the
+  // band carries that space itself. Pages without art get the same offset on their plain header.
+  .content { display: block; padding: 0; margin: 0; }
+
+  // The theme sets `.content header { margin-top: 6.4rem }`, which outranks a bare class.
+  .content > header.pd-hero-band { margin: 0; }
+}
+
+.pd-shell-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 20px 56px;
+  font-family: "Inconsolata", ui-monospace, monospace;
+  font-size: 13px;
+  color: #9a9a9a;
+
+  // The theme ships `body.colorscheme-dark a { color: #42a5f5 }` (0,2,1), which beats a plain
+  // `.pd-shell-foot a` (0,1,1) wherever the footer sits outside `.content`. Match its shape.
+  // Pink, like the accent, not the theme's blue.
+  a,
+  body.colorscheme-dark & a,
+  body.colorscheme-light & a {
+    color: #de73be;
+    text-decoration: none;
+  }
+
+  a:hover,
+  body.colorscheme-dark & a:hover,
+  body.colorscheme-light & a:hover { color: #e8e8e8; }
+
+  a:focus-visible { outline: 2px solid #de73be; outline-offset: 3px; }
+}
+
+// Product pages (/medha/, /chak/). Scoped under .pd so it cannot leak.
+// The theme sets html { font-size: 62.5% }, so these sizes are px on purpose.
+
+.pd {
+  --accent: #de73be;
+  --line: #1e1e1e;
+  --fg: #e8e8e8;
+  --fg-2: #cfcfcf;
+  --fg-3: #9a9a9a;
+  --mono: "Inconsolata", ui-monospace, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 20px;
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  text-align: left;
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  // The theme justifies every paragraph inside .content; a product page reads
+  // as a document, so ragged right everywhere and no hyphenation.
+  p, li { text-align: left !important; hyphens: manual !important; }
+
+  a { color: var(--fg); text-decoration: none; }
+  a:hover { color: var(--accent); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  // ── hero ────────────────────────────────────────────────────────────────
+  .pd-hero { padding: 100px 0 40px; border-bottom: 1px solid var(--line); }
+
+  .pd-eyebrow {
+    margin: 0 0 18px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--fg-3);
+  }
+
+  .pd-title {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 54px;
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -.02em;
+  }
+
+  .pd-tagline {
+    margin: 14px 0 0;
+    font-family: var(--mono);
+    font-size: 22px;
+    line-height: 1.35;
+    color: var(--accent);
+  }
+
+  .pd-lead {
+    max-width: 62ch;
+    margin: 22px 0 30px;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--fg-2);
+  }
+
+  .pd-note {
+    max-width: 62ch;
+    margin: -12px 0 26px;
+    font-size: 16px;
+    line-height: 1.6;
+    font-style: italic;
+    color: var(--fg-3);
+  }
+
+  .pd-links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .pd-btn {
+    display: inline-block;
+    padding: 9px 16px;
+    font-family: var(--mono);
+    font-size: 14px;
+    border: 1px solid var(--fg);
+    color: var(--fg);
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .pd-btn:hover { background: var(--fg); color: #0a0a0a; border-color: var(--fg); }
+  .pd-btn--ghost { border-color: var(--line); color: var(--fg-2); }
+  .pd-btn--ghost:hover { background: transparent; color: var(--accent); border-color: var(--accent); }
+
+  // ── pick your assistant ─────────────────────────────────────────────────
+  // One row of assistants, one panel each: the command, and the steps that follow it.
+  .pd-pick {
+    margin-top: 36px;
+    padding: 32px 0 8px;
+    border-top: 1px solid var(--line);
+  }
+
+  .pd-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+
+  .pd-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--fg-2);
+    background: transparent;
+    border: 1px solid var(--line);
+    cursor: pointer;
+    transition: color .15s ease, border-color .15s ease, background .15s ease;
+  }
+  .pd-tab .pd-mark { width: 16px; height: 16px; margin: 0; }
+  .pd-tab:hover { color: var(--fg); border-color: var(--fg-3); }
+  .pd-tab.is-active { color: var(--fg); border-color: var(--accent); background: rgba(222, 115, 190, .07); }
+
+  // The installer command is long by nature: in a panel it wraps instead of hiding half
+  // of itself behind a scrollbar, and the rule needs three classes to beat .pd-code code.
+  .pd-pick .pd-code code { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: visible; }
+
+  .pd-panel { display: none; }
+  .pd-panel.is-active { display: block; }
+
+  .pd-panel-caption {
+    margin: 0 0 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .pd-panel-title { margin: 0 0 6px; font-family: var(--mono); font-size: 17px; font-weight: 700; color: var(--fg); }
+  .pd-panel-desc { max-width: 62ch; margin: 0 0 14px; font-size: 15px; color: var(--fg-3); }
+
+  .pd-panel-steps {
+    display: grid;
+    gap: 10px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: pdstep;
+  }
+  .pd-panel-steps li {
+    position: relative;
+    padding-left: 40px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--fg-2);
+    counter-increment: pdstep;
+  }
+  .pd-panel-steps li::before {
+    content: counter(pdstep);
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--fg-3);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+  }
+  .pd-panel-steps code { padding: 1px 5px !important; font-size: 13px; background: #111 !important; color: var(--fg) !important; }
+
+  // ── the dashboard ───────────────────────────────────────────────────────
+  .pd-dash {
+    margin-top: 36px;
+    padding: 32px 0 8px;
+    border-top: 1px solid var(--line);
+  }
+
+  .pd-dash-card { padding: 20px 22px; border: 1px solid var(--line); }
+
+  .pd-dash-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .pd-dash-head .pd-mark { width: 22px; height: 22px; margin: 0; }
+  .pd-dash-name { margin: 0; font-family: var(--mono); font-size: 16px; font-weight: 700; color: var(--fg); }
+  .pd-dash-desc { max-width: 68ch; margin: 0; font-size: 14px; line-height: 1.6; color: var(--fg-3); }
+
+  // ── steps ───────────────────────────────────────────────────────────────
+  .pd-install { padding: 36px 0 8px; }
+
+  .pd-step {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 18px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .pd-step:last-child { border-bottom: 0; }
+
+  .pd-step-n {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--fg-3);
+    padding-top: 5px;
+  }
+
+  .pd-step-title {
+    margin: 0 0 6px;
+    font-family: var(--mono);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--fg);
+  }
+
+  .pd-step-desc { max-width: 62ch; margin: 0 0 12px; font-size: 15px; color: var(--fg-3); }
+
+  .pd-code {
+    position: relative;
+    max-width: 720px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    background: #111;
+    border: 1px solid var(--line);
+  }
+
+  // The theme paints inline code with a light background; on a product page the
+  // install block is dark like the rest of the site.
+  .pd-code code,
+  .pd-code code::before,
+  .pd-code code::after {
+    flex: 1 1 auto;
+    font-family: var(--mono);
+    font-size: 14px;
+    padding: 0 !important;
+    background: none !important;
+    color: var(--fg) !important;
+    border: 0 !important;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .pd-copy {
+    flex: 0 0 auto;
+    padding: 5px 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--fg-3);
+    background: transparent;
+    border: 1px solid var(--line);
+    cursor: pointer;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .pd-copy:hover { color: var(--fg); border-color: var(--fg-3); }
+  .pd-copy.is-done { color: var(--accent); border-color: var(--accent); }
+  .pd-copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+
+  // ── surfaces (where you use it) ─────────────────────────────────────────
+  .pd-section-label {
+    margin: 0 0 18px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--fg-3);
+  }
+
+  // ── features ────────────────────────────────────────────────────────────
+  .pd-features {
+    padding: 32px 0 40px;
+    border-top: 1px solid var(--line);
+    margin-top: 36px;
+  }
+
+  .pd-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  @media (max-width: 820px) {
+    .pd-feature-grid { grid-template-columns: 1fr; gap: 22px; }
+  }
+
+  .pd-feature-title {
+    margin: 0 0 8px;
+    font-family: var(--mono);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--fg);
+  }
+
+  .pd-feature-desc { margin: 0; font-size: 15px; line-height: 1.6; color: var(--fg-3); }
+
+  // ── what it is not ──────────────────────────────────────────────────────
+  .pd-notfor {
+    padding: 0 0 40px;
+
+    .pd-notfor-title {
+      margin: 0 0 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--fg-3);
+    }
+
+    ul { margin: 0; padding: 0; list-style: none; }
+    li {
+      padding: 7px 0 7px 18px;
+      font-size: 15px;
+      color: var(--fg-2);
+      border-left: 1px solid var(--line);
+      margin-bottom: 2px;
+    }
+  }
+
+  // ── footer ──────────────────────────────────────────────────────────────
+  .pd-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 14px;
+    padding: 22px 0 8px;
+    border-top: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+  .pd-foot-label { font-size: 12px; letter-spacing: .12em; color: var(--fg-3); }
+  .pd-foot a { color: var(--fg-2); word-break: break-all; }
+  .pd-foot a:hover { color: var(--accent); }
+
+  // ── topics ──────────────────────────────────────────────────────────────
+  .pd-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    padding: 26px 0 24px;
+    border-top: 1px solid var(--line);
+  }
+  .pd-tags-label {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .12em;
+    color: var(--fg-3);
+  }
+  .pd-taglist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pd-tag {
+    margin: 0;
+    padding: 4px 10px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: var(--fg-2);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+  }
+  .pd-tag::before { content: "#"; color: var(--fg-3); margin-right: 2px; }
+
+  // ── responsive ──────────────────────────────────────────────────────────
+  @media (max-width: 700px) {
+    .pd-title { font-size: 38px; }
+    .pd-tagline { font-size: 19px; }
+    .pd-features { grid-template-columns: 1fr; gap: 22px; padding: 32px 0; }
+    .pd-step { grid-template-columns: 30px 1fr; gap: 12px; }
+    .pd-code { flex-wrap: wrap; }
+    .pd-code code { white-space: pre-wrap; word-break: break-all; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+  }
+}
+
+// ── hero con arte ───────────────────────────────────────────────────────────
+// La banda vive fuera de .pd, que tiene 880px de ancho: es lo único que va a sangre. La columna
+// del texto es un <div class="pd pd-hero-inner">, así que hereda los estilos del producto y su
+// borde izquierdo coincide exactamente con el del artículo de abajo.
+.pd-hero-band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 0;
+  padding: 196px 0 72px;
+  background-color: #08090b;
+  border-bottom: 1px solid #1e1e1e;
+}
+
+.pd-hero-art {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  margin: 0;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 72% 18%;
+  }
+}
+
+// El velo es lo que separa el arte de una foto pegada: opaco donde está el texto, limpio donde
+// está el sujeto, más una segunda pasada vertical para que la banda termine en el negro de la página.
+.pd-hero-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #0a0a0a 0%, rgba(10, 10, 10, .96) 26%, rgba(10, 10, 10, .82) 46%, rgba(10, 10, 10, .34) 64%, rgba(10, 10, 10, .04) 88%),
+    linear-gradient(180deg, rgba(10, 10, 10, .34) 0%, rgba(10, 10, 10, .04) 28%, rgba(10, 10, 10, .08) 66%, #0a0a0a 100%);
+}
+
+.pd-hero-inner { position: relative; }
+
+@media (max-width: 700px) {
+  .pd-hero-band { padding: 156px 0 44px; }
+  .pd-hero-art img { object-position: 50% 50%; }
+
+  // En un móvil la banda es más alta que ancha, así que un velo horizontal no tiene dónde
+  // desvanecerse. Un radial deja limpio el sujeto y devuelve el negro en todos los bordes.
+  .pd-hero-band::after {
+    background:
+      radial-gradient(125% 62% at 52% 24%, rgba(10, 10, 10, .04) 0%, rgba(10, 10, 10, .80) 62%, #0a0a0a 94%),
+      linear-gradient(180deg, #0a0a0a 0%, rgba(10, 10, 10, .45) 20%, rgba(10, 10, 10, .55) 60%, #0a0a0a 100%);
+  }
+}

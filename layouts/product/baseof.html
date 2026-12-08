@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Lang }}">
+
+<head>
+  <title>{{ block "title" . }}{{ .Site.Params.HeadTitle | default .Site.Title }}{{ end }}</title>
+  {{ partial "head.html" . }}
+</head>
+
+<body class="preload-transitions colorscheme-dark pd-shell">
+  <main class="wrapper">
+    <div class="content">
+      {{ block "content" . }}{{ end }}
+    </div>
+  </main>
+
+  <footer class="pd-shell-foot">
+    <a href="{{ .Site.BaseURL }}">BorjaIP</a>
+    <span aria-hidden="true">·</span>
+    <a href="{{ "posts/" | relURL }}">Posts</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://github.com/BorjaIP" target="_blank" rel="noopener">GitHub ↗</a>
+  </footer>
+
+  {{ $script := resources.Get "js/coder.js" | resources.Minify | resources.Fingerprint }}
+  <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
+
+  {{- partial "body/extensions" . -}}
+</body>
+
+</html>

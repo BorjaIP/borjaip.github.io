@@ -1,0 +1,194 @@
+{{ define "title" }}
+  {{ with .Params.seo_title }}{{ . }}{{ else }}{{ .Title }}{{ with .Params.category }} — {{ . }}{{ end }} · {{ $.Site.Title }}{{ end }}
+{{ end }}
+{{ define "content" }}
+{{- $p := .Params -}}
+{{ if $p.image }}
+  <header class="pd-hero-band">
+    <picture class="pd-hero-art" aria-hidden="true">
+      <source media="(max-width: 760px)" srcset="{{ printf "%s-640.jpg" $p.image | relURL }}">
+      <source media="(max-width: 1200px)" srcset="{{ printf "%s-1024.jpg" $p.image | relURL }}">
+      <img src="{{ printf "%s-1536.jpg" $p.image | relURL }}" alt="" width="1536" height="1024" loading="eager" decoding="async"{{ with $p.image_position }} style="object-position: {{ . }}"{{ end }}>
+    </picture>
+    <div class="pd pd-hero-inner">
+      <p class="pd-eyebrow">{{ $p.title }} — {{ $p.category | default "open source" }}</p>
+      <h1 class="pd-title">{{ $p.title }}</h1>
+      <p class="pd-tagline">{{ $p.tagline }}</p>
+      <p class="pd-lead">{{ $p.lead }}</p>
+      {{- with $p.note }}
+      <p class="pd-note">{{ . }}</p>
+      {{- end }}
+      <div class="pd-links">
+        <a class="pd-btn" href="{{ $p.repo }}" target="_blank" rel="noopener" data-outbound="repo-{{ $p.product }}">Source ↗</a>
+        {{- with $p.post }}<a class="pd-btn pd-btn--ghost" href="{{ . | relURL }}">The post</a>{{ end }}
+      </div>
+    </div>
+  </header>
+{{ else }}
+  <header class="pd-hero">
+    <p class="pd-eyebrow">{{ $p.title }} — {{ $p.category | default "open source" }}</p>
+    <h1 class="pd-title">{{ $p.title }}</h1>
+    <p class="pd-tagline">{{ $p.tagline }}</p>
+    <p class="pd-lead">{{ $p.lead }}</p>
+    {{- with $p.note }}
+    <p class="pd-note">{{ . }}</p>
+    {{- end }}
+    <div class="pd-links">
+      <a class="pd-btn" href="{{ $p.repo }}" target="_blank" rel="noopener" data-outbound="repo-{{ $p.product }}">Source ↗</a>
+      {{- with $p.post }}<a class="pd-btn pd-btn--ghost" href="{{ . | relURL }}">The post</a>{{ end }}
+    </div>
+  </header>
+{{ end }}
+
+<article class="pd" data-product="{{ $p.product }}">
+
+  {{- with $p.pick }}
+  <section class="pd-pick">
+    <h2 class="pd-section-label">Pick your assistant</h2>
+    <div class="pd-tabs" role="tablist" aria-label="Assistants">
+      {{- range $i, $h := . }}
+      {{- $id := urlize $h.name }}
+      <button type="button" class="pd-tab{{ if eq $i 0 }} is-active{{ end }}" role="tab"
+              id="pd-tab-{{ $id }}" aria-controls="pd-panel-{{ $id }}"
+              aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}">
+        {{ partial "product-icon.html" $h.icon }}<span>{{ $h.name }}</span>
+      </button>
+      {{- end }}
+    </div>
+
+    {{- range $i, $h := . }}
+    {{- $id := urlize $h.name }}
+    <div class="pd-panel{{ if eq $i 0 }} is-active{{ end }}" id="pd-panel-{{ $id }}" role="tabpanel"
+         aria-labelledby="pd-tab-{{ $id }}">
+      <h3 class="pd-panel-title">Add it to {{ $h.name }}</h3>
+      <p class="pd-panel-desc">{{ $h.desc }}</p>
+      {{- with $h.caption }}<p class="pd-panel-caption">{{ . }}</p>{{ end }}
+      <div class="pd-code">
+        <code>{{ $h.code }}</code>
+        <button type="button" class="pd-copy" data-copy="{{ $h.code }}" data-step="{{ $h.name }}" aria-label="Copy: {{ $h.code }}">copy</button>
+      </div>
+      <ol class="pd-panel-steps">
+        {{- range $h.steps }}<li>{{ . | markdownify }}</li>{{ end }}
+      </ol>
+    </div>
+    {{- end }}
+  </section>
+  {{- end }}
+
+  {{- with $p.dashboard }}
+  <section class="pd-dash">
+    <h2 class="pd-section-label">{{ .label | default "The dashboard" }}</h2>
+    <div class="pd-dash-card">
+      <div class="pd-dash-head">
+        {{ partial "product-icon.html" .icon }}
+        <h3 class="pd-dash-name">{{ .name }}</h3>
+      </div>
+      <p class="pd-dash-desc">{{ .desc }}</p>
+      <ol class="pd-panel-steps">
+        {{- range .steps }}<li>{{ . | markdownify }}</li>{{ end }}
+      </ol>
+    </div>
+  </section>
+  {{- end }}
+
+  <section class="pd-install">
+    <h2 class="pd-section-label">Or drive it from the terminal</h2>
+    {{- range $i, $s := $p.steps }}
+    <div class="pd-step">
+      <div class="pd-step-n">{{ printf "%02d" (add $i 1) }}</div>
+      <div class="pd-step-body">
+        <h2 class="pd-step-title">{{ $s.title }}</h2>
+        <p class="pd-step-desc">{{ $s.desc }}</p>
+        <div class="pd-code">
+          <code>{{ $s.code }}</code>
+          <button type="button" class="pd-copy" data-copy="{{ $s.code }}" data-step="{{ $s.title }}" aria-label="Copy: {{ $s.code }}">copy</button>
+        </div>
+      </div>
+    </div>
+    {{- end }}
+  </section>
+
+  {{- with $p.features }}
+  <section class="pd-features">
+    <h2 class="pd-section-label">What it gives you</h2>
+    <div class="pd-feature-grid">
+    {{- range . }}
+    <div class="pd-feature">
+      <h2 class="pd-feature-title">{{ .title }}</h2>
+      <p class="pd-feature-desc">{{ .desc }}</p>
+    </div>
+    {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  {{- with $p.notfor }}
+  <section class="pd-notfor">
+    <h2 class="pd-notfor-title">What it is not</h2>
+    <ul>
+      {{- range . }}<li>{{ . }}</li>{{ end }}
+    </ul>
+  </section>
+  {{- end }}
+
+  {{- with $p.keywords }}
+  <section class="pd-tags">
+    <span class="pd-tags-label">TOPICS</span>
+    <ul class="pd-taglist">
+      {{- range . }}<li class="pd-tag">{{ . }}</li>{{ end }}
+    </ul>
+  </section>
+  {{- end }}
+
+</article>
+
+<script>
+  (function () {
+    var product = {{ $p.product | jsonify }};
+
+    // Tabs: one assistant at a time. Without JS the first panel is the one shown.
+    var tabs = document.querySelectorAll('.pd-tab');
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var id = tab.id.replace('pd-tab-', '');
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        document.querySelectorAll('.pd-panel').forEach(function (panel) {
+          panel.classList.toggle('is-active', panel.id === 'pd-panel-' + id);
+        });
+        if (typeof posthog !== 'undefined') {
+          posthog.capture('pick_assistant', { product: product, assistant: tab.textContent.trim() });
+        }
+      });
+    });
+    document.querySelectorAll('.pd-copy').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.getAttribute('data-copy');
+        var done = function () {
+          var old = btn.textContent;
+          btn.textContent = 'copied';
+          btn.classList.add('is-done');
+          setTimeout(function () { btn.textContent = old; btn.classList.remove('is-done'); }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, done);
+        } else {
+          var area = document.createElement('textarea');
+          area.value = text;
+          document.body.appendChild(area);
+          area.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(area);
+          done();
+        }
+        if (typeof posthog !== 'undefined') {
+          posthog.capture('install_copy', { product: product, step: btn.getAttribute('data-step') });
+        }
+      });
+    });
+  })();
+</script>
+{{ end }}
