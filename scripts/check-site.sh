@@ -12,13 +12,15 @@ while read -r img; do
   [[ -f "static/images/homelab/$img" ]] || err "data/homelab.yaml references a missing image: $img"
 done < <(grep -E '^\s*image:' data/homelab.yaml | sed -E 's/^\s*image:\s*//; s/\s+#.*$//')
 
-# 2. Every entry in data/projects.yaml needs a name, an https url, a description and tags.
+# 2. Every entry in data/projects.yaml needs a name, a url, a description and tags. The url is
+# either absolute (https://) or a path inside this site (/medha/), so a product page can be the
+# target; a protocol-relative //host and a bare domain are still rejected.
 names=$(grep -cE '^\s*- name:' data/projects.yaml)
 for key in url desc tags; do
   count=$(grep -cE "^\s+$key:" data/projects.yaml)
   [[ "$count" -eq "$names" ]] || err "data/projects.yaml: $names entries but $count '$key' fields"
 done
-grep -E '^\s+url:' data/projects.yaml | grep -vqE 'url:\s+https://' && err "data/projects.yaml: every url must start with https://" || true
+grep -E '^\s+url:' data/projects.yaml | grep -vqE 'url:\s+(https://|/[^/])' && err "data/projects.yaml: every url must be https:// or a path inside the site" || true
 
 # 3. JavaScript syntax (the Homelab hero is a hand-written canvas script).
 if command -v node >/dev/null; then
