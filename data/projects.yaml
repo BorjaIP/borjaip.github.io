@@ -1,8 +1,12 @@
 # Projects page data. Add an entry under `now` or `baselines` and it shows up; no HTML needed.
-updated: October 2026
+updated: December 2026
 
 # What I'm working on right now.
 now:
+  - name: Medha
+    url: /medha/
+    desc: "Medha keeps a task ledger as plain Markdown in your vault. A task cannot close without a run, a commit and a link to the evidence, so every agent that says it finished has to show it. No service, no database."
+    tags: [Markdown, Agents, Local-first]
   - name: Prism
     url: https://github.com/BorjaIP/prism
     desc: Terminal UI for reviewing GitHub PRs, with a file tree, delta diffs and AI summaries.

@@ -46,7 +46,7 @@ hideColorSchemeToggle = true
 maxSeeAlsoItems = 5
 
 # Custom SCSS, file path is relative to Hugo's asset folder (default: {your project root}/assets)
-customSCSS = ["scss/custom.scss", "scss/homelab.scss"]
+customSCSS = ["scss/custom.scss", "scss/homelab.scss", "scss/product.scss"]
 
 # Custom JS
 customJS = []
