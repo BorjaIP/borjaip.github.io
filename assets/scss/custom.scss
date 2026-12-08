@@ -5,7 +5,7 @@ $text: #d4d4d4;
 $heading: #e8e8e8;
 $link: #bbb;
 $muted: #888;
-$subtle: #666;
+$subtle: #9a9a9a; // 3.45:1 on #0a0a0a was below the 4.5:1 body minimum
 $font: "Inconsolata", monospace;
 
 html,
@@ -493,4 +493,618 @@ body.colorscheme-dark .content .post {
             color: $soft;
         }
     }
+}
+
+// Home: identity block above the project list. Hierarchy borrowed from the
+// reference site: one big name, one short sentence, then three facts.
+.who {
+    padding: 3.2rem 0 0;
+
+    h1 {
+        margin: 0 0 1.6rem;
+        font-size: 3.4rem;
+        line-height: 1.15;
+        color: #ededed;
+        letter-spacing: -0.02em;
+    }
+
+    p {
+        margin: 0;
+        max-width: 58ch;
+        color: #a3a3a3;
+        font-size: 1.65rem;
+        line-height: 1.7;
+    }
+}
+
+.facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.6rem 2.4rem;
+    margin: 3rem 0 0;
+    padding: 1.8rem 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+
+    dt {
+        margin: 0 0 0.5rem;
+        font-size: 1.05rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #5f5f5f;
+    }
+
+    dd {
+        margin: 0;
+        font-size: 1.4rem;
+        color: #d4d4d4;
+    }
+
+    @media (max-width: 640px) {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
+}
+
+.say {
+    margin: 2.2rem 0 0;
+
+    a {
+        font-size: 1.45rem;
+        color: $accent;
+        text-decoration: none;
+        border-bottom: 1px solid rgba(222, 115, 190, 0.3);
+        padding-bottom: 0.2rem;
+
+        &:hover {
+            border-bottom-color: $accent;
+        }
+    }
+}
+
+// Social links live in the navigation, right of the menu, behind a hairline.
+.navigation .socials {
+    display: flex;
+    gap: 1.6rem;
+    margin-left: 2.8rem;
+    padding-left: 2.8rem;
+    border-left: 1px solid #2a2a2a;
+    font-size: 1.3rem;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+
+    a {
+        color: $subtle;
+        text-decoration: none;
+    }
+
+    a:hover {
+        color: $accent;
+    }
+}
+
+@media (max-width: 700px) {
+    .navigation .socials {
+        display: none;
+    }
+}
+
+// Room to breathe: the list is the page, so give the name column more weight.
+.projects {
+    margin-top: 3.6rem;
+
+    .pj-row {
+        grid-template-columns: 16rem 1fr;
+        padding: 1.7rem 0;
+    }
+
+    .pj-name {
+        font-size: 2rem;
+    }
+
+    .pj-desc {
+        font-size: 1.45rem;
+        color: #a0a0a0;
+        max-width: 62ch;
+    }
+
+    .pj-tags {
+        margin-top: 0.5rem;
+    }
+
+    @media (max-width: 700px) {
+        margin-top: 2.8rem;
+
+        .pj-row {
+            grid-template-columns: 1fr;
+            gap: 0.5rem;
+            padding: 1.6rem 0;
+        }
+    }
+}
+
+// ── Typography and rhythm pass ────────────────────────────────────────────
+// Body copy in a humanist sans; the mono stays only where it carries the
+// character of the site — the name, the small uppercase labels, dates, tags
+// and code. Inconsolata at paragraph size is what made the page tiring.
+
+$sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, "Helvetica Neue",
+    Arial, sans-serif;
+
+// One rhythm for the whole page: nothing gets an ad-hoc margin.
+$gap-xs: 0.8rem;
+$gap-sm: 1.6rem;
+$gap-md: 2.4rem;
+$gap-lg: 3.2rem;
+$gap-xl: 4.8rem;
+
+body {
+    font-family: $sans;
+    font-size: 1.7rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: $font;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+.who {
+    padding: $gap-xl 0 0;
+
+    h1 {
+        margin: 0 0 $gap-sm;
+        font-size: clamp(2.8rem, 5.2vw, 3.8rem);
+        line-height: 1.1;
+        letter-spacing: -0.025em;
+        color: #ededed;
+    }
+
+    > p {
+        margin: 0;
+        max-width: 62ch;
+        font-size: 1.75rem;
+        line-height: 1.72;
+        color: #a8a8a8;
+    }
+}
+
+.facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: $gap-md $gap-lg;
+    margin: $gap-lg 0 0;
+    padding: $gap-md 0 0;
+
+    dt {
+        margin: 0 0 0.6rem;
+        font-size: 1rem;
+        letter-spacing: 0.14em;
+        color: #6a6a6a;
+    }
+
+    dd {
+        margin: 0;
+        font-size: 1.5rem;
+        color: #d6d6d6;
+    }
+
+    .say {
+        color: $accent;
+        text-decoration: none;
+        border-bottom: 1px solid rgba(222, 115, 190, 0.35);
+        padding-bottom: 0.1rem;
+        transition: border-color 0.16s ease, color 0.16s ease;
+
+        &:hover,
+        &:focus-visible {
+            border-bottom-color: $accent;
+            color: lighten($accent, 8%);
+        }
+    }
+}
+
+.projects {
+    margin-top: $gap-xl;
+}
+
+// One entrance for the whole page, then everything stays still. Hovers lift
+// by a pixel or two, nothing bounces.
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.who h1,
+.who > p,
+.facts,
+.projects {
+    animation: enter 0.6s cubic-bezier(0.22, 0.7, 0.2, 1) both;
+}
+
+.who h1 {
+    animation-delay: 0.02s;
+}
+
+.who > p {
+    animation-delay: 0.1s;
+}
+
+.facts {
+    animation-delay: 0.18s;
+}
+
+.projects {
+    animation-delay: 0.26s;
+}
+
+.pj-row .pj-name,
+.pj-row .pj-arrow {
+    transition: color 0.16s ease, transform 0.16s ease;
+}
+
+.pj-row:hover .pj-name,
+.pj-row:focus-within .pj-name {
+    transform: translateY(-1px);
+}
+
+.pj-row:hover .pj-arrow,
+.pj-row:focus-within .pj-arrow {
+    transform: translateX(3px);
+}
+
+@media (max-width: 900px) {
+    .facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .who {
+        padding-top: $gap-lg;
+    }
+
+    .facts {
+        grid-template-columns: 1fr;
+        gap: $gap-sm;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .who h1,
+    .who > p,
+    .facts,
+    .projects {
+        animation: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+}
+
+// Second pass: legibility of the mark, tighter rhythm, mobile density.
+.logo {
+    font-family: $sans;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.projects {
+    margin-top: 3.6rem;
+
+    .pj-row {
+        grid-template-columns: 14rem 1fr;
+    }
+
+    .pj-desc {
+        max-width: 60ch;
+    }
+}
+
+.pj-tags .pj-posts {
+    margin-left: 0.8rem;
+    color: $accent;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(222, 115, 190, 0.3);
+
+    &:hover {
+        border-bottom-color: $accent;
+    }
+}
+
+.pj-label {
+    font-size: 1.15rem;
+    letter-spacing: 0.18em;
+    color: #9a9a9a;
+}
+
+.pj-date {
+    color: #6f6f6f;
+}
+
+@media (max-width: 560px) {
+    .who {
+        padding-top: 2.8rem;
+
+        h1 {
+            margin-bottom: 1.2rem;
+        }
+
+        > p {
+            font-size: 1.6rem;
+            line-height: 1.68;
+        }
+    }
+
+    // Two columns keep the hero short enough for a project to reach the fold.
+    .facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.4rem 2rem;
+        margin-top: 2.4rem;
+        padding-top: 1.8rem;
+    }
+
+    .projects {
+        margin-top: 2.8rem;
+    }
+}
+
+// Justified text in a narrow column opens rivers; left alignment reads better
+// on every width and is what the reference sites do.
+.who > p,
+.pj-desc,
+.pj-tags {
+    text-align: left;
+}
+
+@media (max-width: 700px) {
+    // One column under the name, or the description gets a 200px channel and
+    // looks justified even when it is not.
+    .projects .pj-row {
+        grid-template-columns: 1fr;
+        gap: 0.6rem;
+    }
+
+    .pj-name {
+        font-size: 1.9rem;
+    }
+}
+
+// The theme justifies every paragraph inside .content, which is what opened
+// the rivers above. These two blocks are short copy, so they read left.
+.content .who > p,
+.content .projects .pj-desc,
+.content .projects .pj-tags {
+    text-align: left;
+    hyphens: manual;
+}
+
+// Third pass: the cards were heavier than the rows above them. Softer borders,
+// a touch more air, and the same 2px lift the project names already have.
+.projects .pj-grid {
+    gap: 1.4rem;
+}
+
+.projects .pj-card {
+    padding: 1.8rem 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 6px;
+    transition: border-color 0.18s ease, transform 0.18s ease,
+        background-color 0.18s ease;
+
+    &:hover,
+    &:focus-within {
+        border-color: rgba(255, 255, 255, 0.14);
+        background-color: rgba(255, 255, 255, 0.015);
+        transform: translateY(-2px);
+    }
+}
+
+.projects .pj-head--second {
+    margin-top: 5.6rem;
+}
+
+.who h1 {
+    font-size: clamp(3rem, 5.6vw, 4.2rem);
+}
+
+footer.footer {
+    margin-top: 6.4rem;
+    padding-bottom: 4rem;
+    color: #5f5f5f;
+}
+
+// The position line is copied from the GitHub bio, verbatim, so the site and
+// the profile say the same thing in the same words.
+.who > p.position {
+    margin: 0 0 1.2rem;
+    font-size: 1.85rem;
+    line-height: 1.5;
+    color: #e3e3e3;
+    max-width: 62ch;
+}
+
+.facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+// Back to the icons: two glyphs that everyone already knows, no URLs in the
+// header competing with the navigation.
+.socials .social-link {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 1.6rem;
+    color: #8a8a8a;
+    transition: color 0.16s ease, transform 0.16s ease;
+
+    i {
+        font-size: 1.7rem;
+    }
+
+    &:hover,
+    &:focus-visible {
+        color: #ededed;
+        transform: translateY(-1px);
+    }
+}
+
+@media (max-width: 560px) {
+    .who > p.position {
+        font-size: 1.65rem;
+    }
+
+    .facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+// Hierarchy: the position is the statement, the line under it is a footnote to
+// the list, so it steps down in size instead of matching it.
+.who > p:not(.position) {
+    font-size: 1.55rem;
+    color: #9a9a9a;
+    max-width: 58ch;
+}
+
+// A little air between the menu and the two glyphs.
+.socials {
+    margin-left: 2.2rem;
+    padding-left: 2.2rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+// The theme hides the social block under 768px, which is where most visits
+// happen; the two glyphs stay visible next to the menu button instead.
+@media (max-width: 768px) {
+    .socials {
+        display: inline-flex !important;
+        margin: 0 1.4rem 0 0;
+        padding: 0;
+        border-left: 0;
+        gap: 1.4rem;
+
+        .social-link {
+            margin-left: 0;
+        }
+    }
+}
+
+// The two glyphs sit under the position line, where the sentence used to be:
+// the only contact the page needs, and the one thing that turns pink on hover.
+.hero-socials {
+    display: flex;
+    gap: 1.8rem;
+    margin-top: 2.4rem;
+
+    .social-link {
+        color: #8a8a8a;
+        line-height: 1;
+        transition: color 0.16s ease, transform 0.16s ease;
+
+        i {
+            font-size: 2.1rem;
+        }
+
+        &:hover,
+        &:focus-visible {
+            color: $accent;
+            transform: translateY(-2px);
+        }
+    }
+}
+
+// Without the facts block the list would otherwise float too high.
+.projects {
+    margin-top: 4.2rem;
+}
+
+// ── Fixes from the audit (web-design-guidelines) ─────────────────────────
+// Touch targets: WCAG 2.2 asks for 24x24 CSS px. The nav links were 19px tall,
+// the two glyphs 20x21 and the "posts" link 15px.
+.navigation-link {
+    display: inline-block;
+    padding: 0.6rem 0;
+}
+
+.hero-socials .social-link {
+    padding: 0.5rem;
+    margin: -0.5rem 0;
+}
+
+.projects .pj-tags .pj-posts {
+    display: inline-block;
+    padding: 0.5rem 0;
+    margin: -0.5rem 0 -0.5rem 0.8rem;
+}
+
+footer.footer a {
+    display: inline-block;
+    padding: 0.5rem 0;
+}
+
+// Focus: the browser default is a 1px auto ring that nearly disappears on
+// near-black. Pink, 2px, offset.
+:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+
+/* Skip link: invisible until it takes keyboard focus, then lands over the nav. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  background: $bg;
+  color: $accent;
+  border: 1px solid $accent;
+  border-radius: 4px;
+  font-size: 0.9rem;
+
+  &:focus {
+    left: 1rem;
+    top: 0.6rem;
+  }
+}
+
+/* Inline glyphs replace Font Awesome: same weight, no 296 KB font request. */
+.social-glyph,
+.menu-glyph {
+  display: block;
+  color: currentColor;
+}
+
+.social-glyph {
+  width: 20px;
+  height: 20px;
+  opacity: 0.72;
+  transition: opacity 120ms ease;
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+  }
 }
