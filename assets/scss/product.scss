@@ -137,10 +137,11 @@
 
   // ── pick your assistant ─────────────────────────────────────────────────
   // One row of assistants, one panel each: the command, and the steps that follow it.
+  // No top rule: the hero band above already closes the section, and a second hairline
+  // 36px under it read as a stray line rather than a divider.
   .pd-pick {
     margin-top: 36px;
     padding: 32px 0 8px;
-    border-top: 1px solid var(--line);
   }
 
   .pd-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
