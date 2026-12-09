@@ -1,9 +1,10 @@
 // Palette and typography matched to faav.net; the pink accent is kept for hover/selection.
 $accent: #de73be;
+$soft: #e6a8d0;   // light tint of the accent, used for link hover
+$plum: #c58bc0;
 $bg: #0a0a0a;
 $text: #d4d4d4;
 $heading: #e8e8e8;
-$link: #bbb;
 $muted: #888;
 $subtle: #9a9a9a; // 3.45:1 on #0a0a0a was below the 4.5:1 body minimum
 $font: "Inconsolata", monospace;
@@ -102,16 +103,18 @@ body.colorscheme-dark {
             color: $muted;
         }
 
+        // Prose links carry the accent instead of the theme's grey. Post titles,
+        // project names and cards set their own colour further down.
         a,
         a.external-link {
-            color: $link !important;
+            color: $accent !important;
             transition: color 200ms ease;
         }
 
         a:hover,
         a:focus,
         a:active {
-            color: $accent !important;
+            color: $soft !important;
         }
     }
 
@@ -138,6 +141,16 @@ body.colorscheme-light .content a {
 }
 
 body.colorscheme-light .content a:hover {
+    color: $accent !important;
+}
+
+// The 404 sits outside <article>, so it kept the theme's blue: the last place on
+// the site where a link did not answer to the accent.
+body.colorscheme-dark .error a {
+    color: $accent !important;
+}
+
+body.colorscheme-light .error a {
     color: $accent !important;
 }
 
@@ -375,8 +388,6 @@ body.colorscheme-dark .content .projects .pj-name:focus {
 }
 
 // Posts: highlights (tags, links, bold, quotes, code) use the site palette instead of the theme's gray and white.
-$soft: #e6a8d0;   // light tint of the accent
-$plum: #c58bc0;
 
 body.colorscheme-dark .content .post {
     .post-title .title-link {
