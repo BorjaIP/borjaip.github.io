@@ -40,7 +40,7 @@ rtl = false
 # "auto" (use preference set by browser)
 # "dark" (dark background, light foreground)
 # "light" (light background, dark foreground) (default)
-twitter = "Borja_irpe"
+twitter = "borjaip_"
 colorScheme = "dark"
 # Hide the toggle button, along with the associated vertical divider
 hideColorSchemeToggle = true
@@ -94,10 +94,18 @@ target = "_blank"
 # url = "https://twitter.com/johndoe/"
 
 [[params.social]]
+name = "X"
+icon = "fa-brands fa-x-twitter fa-2x"
+weight = 3
+url = "https://x.com/borjaip_"
+rel = "me noopener noreferrer"
+target = "_blank"
+
+[[params.social]]
 name = "LinkedIn"
 icon = "fa-brands fa-linkedin fa-2x"
 weight = 4
-url = "https://www.linkedin.com/in/birigoyen/"
+url = "https://www.linkedin.com/in/borjaip/"
 rel = "me noopener noreferrer"
 target = "_blank"
 
