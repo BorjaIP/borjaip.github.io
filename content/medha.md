@@ -12,6 +12,15 @@ note: "A task does not close on the agent's word, the same way nobody is hired o
 image: "/images/products/medha-hero"
 repo: "https://github.com/BorjaIP/medha"
 license: "https://opensource.org/licenses/MIT"
+faq:
+  - q: "What is a task ledger?"
+    a: "A file where each task carries what was asked, the run it belongs to and a trace to the evidence. Entries are not rewritten: a task is open or closed. Closing needs the proof."
+  - q: "Does it work with Claude Code, Codex and Hermes?"
+    a: "Yes. There is no server and no API: any agent that can read a file and run a shell can use it. Skills for Claude Code and Codex, a plugin for Hermes."
+  - q: "Where do the tasks live?"
+    a: "In your Obsidian vault, one folder per project: `project.md` is the ledger, `logs/` keeps the receipts and `notes/` the durable knowledge. No database, no port."
+  - q: "Is it free?"
+    a: "Yes. MIT licence, installed from the repository with pipx. Nothing to pay and nothing to host."
 pick:
   - name: "Hermes"
     icon: "hermes"
@@ -21,7 +30,7 @@ pick:
     steps:
       - "Run the command. Hermes installs the plugin and leaves it enabled."
       - "Start a new session: one already open keeps the tools it loaded."
-      - "Ask it what it can pick up. `medha_ready` answers from the ledger, and `medha_done` refuses a task with no trace."
+      - "Ask it what it can pick up. `medha_ready` answers from the ledger and `medha_done` refuses a task with no trace."
   - name: "Claude Code"
     icon: "anthropic"
     caption: "The command"
@@ -44,7 +53,7 @@ pick:
     icon: "grok"
     caption: "Paste this prompt"
     desc: "Medha needs no plugin here: an agent that can read a file and run a shell is enough."
-    code: "Install Medha from https://github.com/BorjaIP/medha — read its README, add the skills for this session, and stop when medha-status passes."
+    code: "Install Medha from https://github.com/BorjaIP/medha. Read its README, add the skills for this session and stop when medha-status passes."
     steps:
       - "Paste the prompt. There is nothing to install beforehand."
       - "Start a new chat so the tools it just wrote are loaded."
@@ -65,7 +74,7 @@ features:
   - title: "A ledger, not a to-do app"
     desc: "Each task keeps its run block: repository, branch, base commit, start and end. The trace points at commits, pull requests and notes."
   - title: "Built for the agentic loop"
-    desc: "An afternoon of agent work is ten branches nobody reads. The ledger is the guardrail: agent, branch, base commit, outcome — in one file."
+    desc: "An afternoon of agent work is ten branches nobody reads. The ledger is the guardrail: agent, branch, base commit, outcome in one file."
   - title: "Any agent that can read a file"
     desc: "No API, no SDK, no runtime to host. Claude Code, Codex, Hermes, Pi, or anything that reads Markdown."
 notfor:

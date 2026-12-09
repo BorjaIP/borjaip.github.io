@@ -9,7 +9,7 @@ series = ["LLAPRAG"]
 +++
 
 I read a lot of papers and I always do the same thing with them. Open the PDF,
-skim the abstract, hunt for what actually matters, and then write a note in my
+skim the abstract, hunt for what actually matters and then write a note in my
 vault so I never have to open that PDF again. That last part, the note, is the
 one that matters. The first parts are just chores.
 
@@ -20,7 +20,7 @@ local model do the chores for me and hand me a note ready to file?
 
 Dead simple. Give it an arXiv URL and get back a structured summary of the paper
 with a description, the key features and the takeaways. No cloud API for the model,
-because I wanted to play with [Ollama](https://ollama.com/) and llama3 on my own GPU, and
+because I wanted to play with [Ollama](https://ollama.com/) and llama3 on my own GPU and
 see how far a local setup gets with something as messy as a research PDF.
 
 ## How it goes
@@ -44,7 +44,7 @@ single `docker compose up`. Clone, up, run.
 
 ## Why RAG and not just "read the PDF"
 
-Because a paper doesn't fit in a context window, and even when it does, dumping
+Because a paper doesn't fit in a context window and even when it does, dumping
 40 pages at a model gives you a mushy summary. Chunking and retrieving means the
 model answers over the pieces that matter for the question. It's also the honest
 way to experiment with this stuff locally. Embeddings, vector store and LLM are
@@ -52,7 +52,7 @@ three separate knobs you can poke at.
 
 ## What it isn't
 
-It's an experiment, and it shows. There's a hardcoded LlamaParse key in the code
+It's an experiment and it shows. There's a hardcoded LlamaParse key in the code
 (yes, I should rotate it), the flow is CLI-and-prints rather than a polished tool,
 and it only handles arXiv URLs, anything else falls through. It was never meant
 to be a product; it was meant to answer "does this work on my machine with my
