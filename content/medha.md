@@ -11,6 +11,7 @@ keywords: [obsidian, markdown, task-management, ai-agents, agent-orchestration, 
 note: "A task does not close on the agent's word, the same way nobody is hired on one."
 image: "/images/products/medha-hero"
 repo: "https://github.com/BorjaIP/medha"
+license: "https://opensource.org/licenses/MIT"
 pick:
   - name: "Hermes"
     icon: "hermes"

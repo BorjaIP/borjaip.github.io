@@ -100,6 +100,7 @@
 {{- $isPostList := and (not .IsPage) (eq $type "posts") -}}
 
 {{- $page := dict -}}
+{{- $extra := slice -}}
 
 {{- if .IsHome -}}
   {{- $page = dict
@@ -202,6 +203,49 @@
         "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
   -}}
 
+{{- else if and .IsPage (eq $type "product") -}}
+  {{- /* A product page is a WebPage that carries a SoftwareApplication as its
+        main entity. The app node is what answer engines read when the question
+        is "what tool does X": name, category, licence, price and repository. */ -}}
+  {{- $keywords := slice -}}
+  {{- with .Params.keywords -}}
+    {{- if reflect.IsSlice . }}{{ $keywords = . }}{{ else }}{{ $keywords = slice . }}{{ end -}}
+  {{- end -}}
+  {{- $appID := printf "%s#software" (strings.TrimSuffix "/" .Permalink) -}}
+  {{- $app := dict
+        "@type" "SoftwareApplication"
+        "@id" $appID
+        "name" $title
+        "description" $desc
+        "url" .Permalink
+        "applicationCategory" "DeveloperApplication"
+        "operatingSystem" "Linux, macOS, Windows"
+        "isPartOf" (dict "@id" $websiteID)
+        "author" (dict "@id" $personID)
+        "publisher" (dict "@id" $personID)
+        "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "EUR" "availability" "https://schema.org/InStock")
+  -}}
+  {{- with .Params.category }}{{ $app = merge $app (dict "applicationSubCategory" .) }}{{ end -}}
+  {{- with .Params.keywords }}{{ $app = merge $app (dict "keywords" $keywords) }}{{ end -}}
+  {{- with .Params.repo }}{{ $app = merge $app (dict "codeRepository" . "sameAs" (slice .)) }}{{ end -}}
+  {{- with .Params.license }}{{ $app = merge $app (dict "license" .) }}{{ end -}}
+  {{- with .Params.softwareVersion }}{{ $app = merge $app (dict "softwareVersion" .) }}{{ end -}}
+  {{- with .Params.image }}{{ $app = merge $app (dict "screenshot" (printf "%s%s.png" $site.BaseURL (strings.TrimPrefix "/" .))) }}{{ end -}}
+  {{- $extra = $extra | append $app -}}
+  {{- $page = dict
+        "@type" "WebPage"
+        "@id" $pageID
+        "url" .Permalink
+        "name" $title
+        "description" $desc
+        "inLanguage" $lang
+        "isPartOf" (dict "@id" $websiteID)
+        "about" (dict "@id" $appID)
+        "author" (dict "@id" $personID)
+        "mainEntity" (dict "@id" $appID)
+        "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+  -}}
+
 {{- else if .IsPage -}}
   {{- $isAbout := false -}}
   {{- with .File }}{{ if eq .ContentBaseName "about" }}{{ $isAbout = true }}{{ end }}{{ end -}}
@@ -230,9 +274,28 @@
   -}}
 {{- end -}}
 
+{{- /* ---- optional FAQ node: .Params.faq = [{q, a}, ...] ---- */ -}}
+{{- with .Params.faq -}}
+  {{- $qs := slice -}}
+  {{- range $i, $item := . -}}
+    {{- $qs = $qs | append (dict
+          "@type" "Question"
+          "name" ($item.q | htmlUnescape)
+          "acceptedAnswer" (dict "@type" "Answer" "text" ($item.a | htmlUnescape))
+    ) -}}
+  {{- end -}}
+  {{- $extra = $extra | append (dict
+        "@type" "FAQPage"
+        "@id" (printf "%s#faq" (strings.TrimSuffix "/" $.Permalink))
+        "mainEntity" $qs
+  ) -}}
+{{- end -}}
+
+{{- $graph := slice $website $person $page -}}
+{{- range $extra }}{{ $graph = $graph | append . }}{{ end -}}
 {{- $schema := dict
       "@context" "https://schema.org"
-      "@graph" (slice $website $person $page)
+      "@graph" $graph
 -}}
 
 <script type="application/ld+json">{{ $schema | jsonify (dict "indent" "  ") | safeJS }}</script>

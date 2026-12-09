@@ -24,7 +24,7 @@ position = "AI/Data Platform @ Fever · Infra for AI, AI for infra · ✦ Open S
 # license = '<a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA-4.0</a>'
 headTitle = "Borja Irigoyen — AI Platform Engineer"
 description = "Borja Irigoyen (BorjaIP) — AI Platform Engineer. MLOps, Kubernetes, AWS and RAG, plus a homelab and a second brain."
-keywords = ["Borja Irigoyen", "BorjaIP", "AI platform engineer", "MLOps", "Kubernetes", "AWS", "data engineering", "RAG", "LLM", "homelab", "personal knowledge management", "second brain"]
+keywords = "Borja Irigoyen, BorjaIP, AI platform engineer, MLOps, Kubernetes, AWS, data engineering, RAG, LLM, homelab, personal knowledge management, second brain"
 images = ["images/og-image.png"]
 info = ["AI Platform Engineer"]
 # avatarURL = "images/avatar.jpg"
