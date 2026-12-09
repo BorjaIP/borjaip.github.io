@@ -13,7 +13,7 @@ was dying in browser tabs instead of landing in my [PKM](https://github.com/Borj
 
 The seed was [LLAPRAG](/posts/llaprag/), a small experiment where a local model turned
 arXiv PDFs into structured notes for my vault. Once that worked, I wanted the same for
-everything else I read, and that itch is what made me build this plugin.
+everything else I read and that itch is what made me build this plugin.
 
 So I built [AI Web](https://github.com/BorjaIP/obsidian-ai-web), a small Obsidian plugin
 that takes a URL and writes a structured note straight into my vault. Not a chatbot
@@ -62,16 +62,16 @@ infrastructure with features such as storage classes and persistent volumes...
 
 1. Kubernetes manages persistent storage with storage classes and volumes.
 2. It abstracts complex storage operations from developers.
-3. Provides scalability, high availability, and flexibility in storage management.
+3. Provides scalability, high availability and flexibility in storage management.
 4. Seamlessly integrates various storage solutions with Kubernetes.
 5. Automates administrative tasks for efficient application deployment.
 ```
 
 ## Why the tags matter
 
-The tags aren't decoration. They are kebab-case, lowercase, and they match the atomic
+The tags aren't decoration. They are kebab-case, lowercase and they match the atomic
 notes of my Zettelkasten (`notes/`). So `#k8s` is not just a label, it points at my
-[[Kubernetes]] note, and the article shows up in its graph. Every web note I capture
+[[Kubernetes]] note and the article shows up in its graph. Every web note I capture
 gets linked into the knowledge web without me touching a single wikilink by hand.
 
 Every note also carries `#aiweb` and `#aiweb-<model>`, so I can see at a glance what
@@ -101,6 +101,6 @@ name becomes the filename.
 ## What's next
 
 Wire the related-articles and URL-validation operators into the flow, finish the
-Anthropic path, and maybe a paper mode that uses the arXiv metadata instead of
+Anthropic path and maybe a paper mode that uses the arXiv metadata instead of
 guessing. If you want to poke at it, everything is in the
 [repo](https://github.com/BorjaIP/obsidian-ai-web).

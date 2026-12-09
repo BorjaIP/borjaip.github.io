@@ -20,7 +20,7 @@ Ubuntu toolbox image, but instead of `traceroute` and friends, it has *my* tools
 ## Pure bash, on purpose
 
 Everything runs on plain bash. No frameworks, no fancy CLI in Go that I have to
-rebuild, no Python venv to babysit. Bash is already there, on every machine, and it
+rebuild, no Python venv to babysit. Bash is already there, on every machine and it
 always works. Minimalism wins over everything else here. If a script needs a README
 to be used, it's too big.
 
@@ -63,8 +63,8 @@ Two examples of what I mean by "guarreros but useful".
 
 It's not a product and it's not polished. Some scripts have hardcoded paths that
 made sense on the machine where I wrote them. There are no tests, no CI, no
-versioning. It's a toolbox, and a toolbox doesn't need a release cycle. If a script
-breaks, I fix it the same day I need it, and that's the maintenance plan.
+versioning. It's a toolbox and a toolbox doesn't need a release cycle. If a script
+breaks, I fix it the same day I need it and that's the maintenance plan.
 
 ## What's next
 

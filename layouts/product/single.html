@@ -133,6 +133,20 @@
   </section>
   {{- end }}
 
+  {{- with $p.faq }}
+  <section class="pd-faq">
+    <h2 class="pd-section-label">Questions</h2>
+    <div class="pd-faq-list">
+      {{- range . }}
+      <details class="pd-faq-item">
+        <summary>{{ .q }}</summary>
+        <div class="pd-faq-a">{{ .a | markdownify }}</div>
+      </details>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
   {{- with $p.keywords }}
   <section class="pd-tags">
     <span class="pd-tags-label">TOPICS</span>
