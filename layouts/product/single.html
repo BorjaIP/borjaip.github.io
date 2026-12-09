@@ -91,9 +91,10 @@
   </section>
   {{- end }}
 
+  {{- with $p.steps }}
   <section class="pd-install">
     <h2 class="pd-section-label">Or drive it from the terminal</h2>
-    {{- range $i, $s := $p.steps }}
+    {{- range $i, $s := . }}
     <div class="pd-step">
       <div class="pd-step-n">{{ printf "%02d" (add $i 1) }}</div>
       <div class="pd-step-body">
@@ -107,6 +108,7 @@
     </div>
     {{- end }}
   </section>
+  {{- end }}
 
   {{- with $p.features }}
   <section class="pd-features">
