@@ -20,7 +20,7 @@ faq:
   - q: "Where do the tasks live?"
     a: "In your Obsidian vault, one folder per project: `project.md` is the ledger, `logs/` keeps the receipts and `notes/` the durable knowledge. No database, no port."
   - q: "Is it free?"
-    a: "Yes. MIT licence, installed from the repository with pipx. Nothing to pay and nothing to host."
+    a: "Yes. MIT licence. Nothing to install globally: the plugin one-liner, or clone the repository and build it with `cargo build --release`. Nothing to pay and nothing to host."
 pick:
   - name: "Hermes"
     icon: "hermes"
